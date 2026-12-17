@@ -1,0 +1,177 @@
+{
+ "CRIRES+": {
+  "nights": {
+   "2023-01-29": {
+    "n_spectra": 5,
+    "phase": [
+     0.449,
+     0.453,
+     0.457,
+     0.46,
+     0.462
+    ],
+    "berv_kms": -8.84
+   },
+   "2023-02-26": {
+    "n_spectra": 2,
+    "phase": [
+     0.303,
+     0.305
+    ],
+    "berv_kms": -19.7
+   }
+  },
+  "telluric_zero_point_kms": {
+   "night1_minus_night2": -0.094,
+   "per_spectrum": [
+    0.104,
+    -0.135,
+    -0.191,
+    -0.046,
+    -0.199,
+    0.111,
+    -0.045
+   ]
+  },
+  "HeI_10830": {
+   "dv_night1_minus_night2_kms": -0.14,
+   "scatter_single_spectra_kms": 0.67,
+   "trough_centroid_bary_kms": {
+    "2023-01-29": 61.0,
+    "2023-02-26": 60.7
+   },
+   "per_spectrum_shift_kms": [
+    0.79,
+    -0.88,
+    -0.56,
+    0.33,
+    -0.27,
+    0.4,
+    -0.34
+   ]
+  },
+  "Pa_delta": {
+   "dv_night1_minus_night2_kms": 8.8,
+   "single_spectrum_scatter_kms": 33.5,
+   "dv_err_kms": 28.0,
+   "depth": 0.037,
+   "note": "shallow (~5%) broad feature; partly filled in; treat as tentative"
+  }
+ },
+ "UVES": {
+  "epochs": [
+   {
+    "dp": "ADP.2022-12-16T09:41:33.815",
+    "wmin": 302.4342,
+    "wmax": 388.4343,
+    "snr": 18.5836,
+    "R": 49620.0,
+    "mjd_mid": 59889.2884,
+    "bjd": 2459889.7913,
+    "berv": 24.4996,
+    "phase": 0.8946
+   },
+   {
+    "dp": "ADP.2022-12-16T09:41:33.767",
+    "wmin": 373.2139,
+    "wmax": 499.9789,
+    "snr": 26.438,
+    "R": 49620.0,
+    "mjd_mid": 59889.2705,
+    "bjd": 2459889.7734,
+    "berv": 24.5435,
+    "phase": 0.8896
+   }
+  ],
+  "equivalent_widths_A": {
+   "He I 4009": [
+    0.104,
+    0.121
+   ],
+   "He I 4026": [
+    0.851,
+    0.121
+   ],
+   "Si IV 4089": [
+    null,
+    "in H\u03b4 wing"
+   ],
+   "Si IV 4116": [
+    null,
+    "in H\u03b4 wing"
+   ],
+   "Si II 4128/30": [
+    -0.21,
+    0.083
+   ],
+   "He I 4144": [
+    0.425,
+    0.125
+   ],
+   "He II 4200": [
+    0.1,
+    0.126
+   ],
+   "C II 4267": [
+    -0.048,
+    0.086
+   ],
+   "He I 4388": [
+    0.48,
+    0.132
+   ],
+   "He I 4471": [
+    0.836,
+    0.134
+   ],
+   "Mg II 4481": [
+    null,
+    "in He I 4471 wing"
+   ],
+   "He II 4542": [
+    0.408,
+    0.137
+   ],
+   "Si III 4553": [
+    -0.078,
+    0.091
+   ],
+   "Si III 4568": [
+    -0.112,
+    0.092
+   ],
+   "O II/C III 4650": [
+    0.266,
+    0.093
+   ],
+   "He II 4686": [
+    0.527,
+    0.141
+   ],
+   "He I 4713": [
+    0.115,
+    0.142
+   ],
+   "He I 4922": [
+    0.485,
+    0.148
+   ]
+  },
+  "logWprime_4471_4542": [
+   0.31,
+   0.16
+  ],
+  "HeII_4686_rotfit": {
+   "v_topo_kms": 72.4,
+   "v_bary_kms": 96.9,
+   "v_err_kms": 5.0,
+   "vsini_kms": 284.0,
+   "vsini_err_kms": 6.0,
+   "note": "statistical errors only; continuum placement and line blending dominate"
+  },
+  "CaII_K_interstellar": {
+   "v_bary_kms": 40.8,
+   "depth": 0.9
+  }
+ }
+}
