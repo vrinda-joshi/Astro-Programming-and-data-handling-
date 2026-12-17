@@ -1,0 +1,210 @@
+{
+ "n_phase3": 58,
+ "n_raw": 55,
+ "n_spectra_plotted": 16,
+ "not_downloaded": [
+  [
+   "ALMA",
+   "uid://A001/X335d/X1fe.source.WB89_952.spw.17"
+  ],
+  [
+   "ALMA",
+   "uid://A001/X335d/X1fc.source.WB89_952.spw.22"
+  ],
+  [
+   "ALMA",
+   "uid://A001/X335d/X1fc.source.WB89_952.spw.16"
+  ],
+  [
+   "ELT-GSC",
+   "ADP.2026-06-24T13:15:38.217"
+  ],
+  [
+   "ALMA",
+   "uid://A001/X335d/X1fe.source.WB89_952.spw.23"
+  ],
+  [
+   "ALMA",
+   "uid://A001/X335d/X1fe.source.WB89_952.spw.25"
+  ],
+  [
+   "ALMA",
+   "uid://A001/X335d/X1fe.source.WB89_952.spw.19"
+  ],
+  [
+   "ALMA",
+   "uid://A001/X335d/X1fe.source.WB89_952.spw.27"
+  ],
+  [
+   "ELT-GSC",
+   "ADP.2026-06-24T13:15:38.220"
+  ],
+  [
+   "ALMA",
+   "uid://A001/X335d/X1fc.source.WB89_952.spw.18"
+  ],
+  [
+   "ALMA",
+   "uid://A001/X335d/X1fc.source.WB89_952.spw.24"
+  ],
+  [
+   "ALMA",
+   "uid://A001/X335d/X1fc.source.WB89_952.spw.26"
+  ],
+  [
+   "ALMA",
+   "uid://A001/X335d/X1fc.source.WB89_952.spw.20"
+  ],
+  [
+   "ALMA",
+   "uid://A001/X335d/X1fe.source.WB89_952.spw.21"
+  ]
+ ],
+ "spectra": [
+  {
+   "instrument": "XSHOOTER",
+   "mjd": 55186.23386737,
+   "file": "ADP.2014-05-13T15:35:39.183.fits",
+   "wave_range_nm": [
+    298.92,
+    555.98
+   ]
+  },
+  {
+   "instrument": "XSHOOTER",
+   "mjd": 55186.2352668,
+   "file": "ADP.2014-05-13T15:35:39.460.fits",
+   "wave_range_nm": [
+    533.66,
+    1020.0
+   ]
+  },
+  {
+   "instrument": "XSHOOTER",
+   "mjd": 55186.23396829,
+   "file": "ADP.2014-05-13T15:35:39.627.fits",
+   "wave_range_nm": [
+    994.02,
+    2478.96
+   ]
+  },
+  {
+   "instrument": "XSHOOTER",
+   "mjd": 55186.23520637,
+   "file": "ADP.2014-05-13T15:35:39.813.fits",
+   "wave_range_nm": [
+    298.92,
+    555.98
+   ]
+  },
+  {
+   "instrument": "XSHOOTER",
+   "mjd": 55186.23392756,
+   "file": "ADP.2014-05-13T15:35:40.433.fits",
+   "wave_range_nm": [
+    533.66,
+    1020.0
+   ]
+  },
+  {
+   "instrument": "CRIRES",
+   "mjd": 59973.1136192,
+   "file": "ADP.2025-11-17T15:42:16.855.fits",
+   "wave_range_nm": [
+    949.5519790247936,
+    1120.540334904682
+   ]
+  },
+  {
+   "instrument": "UVES",
+   "mjd": 59889.27741584,
+   "file": "ADP.2022-12-16T09:41:33.815.fits",
+   "wave_range_nm": [
+    302.434166942662,
+    388.43425425548014
+   ]
+  },
+  {
+   "instrument": "XSHOOTER",
+   "mjd": 55186.23530049,
+   "file": "ADP.2014-05-13T15:35:39.613.fits",
+   "wave_range_nm": [
+    994.02,
+    2478.96
+   ]
+  },
+  {
+   "instrument": "UVES",
+   "mjd": 59889.26609273,
+   "file": "ADP.2022-12-16T09:41:33.767.fits",
+   "wave_range_nm": [
+    373.21390270284803,
+    499.97889272059365
+   ]
+  },
+  {
+   "instrument": "CRIRES",
+   "mjd": 60001.07802985,
+   "file": "ADP.2025-06-05T18:13:53.754.fits",
+   "wave_range_nm": [
+    949.5526527811481,
+    1120.5268684304147
+   ]
+  },
+  {
+   "instrument": "CRIRES",
+   "mjd": 59973.1605526,
+   "file": "ADP.2025-11-17T15:42:16.867.fits",
+   "wave_range_nm": [
+    949.5527267954398,
+    1120.5297802560526
+   ]
+  },
+  {
+   "instrument": "CRIRES",
+   "mjd": 59973.12548858,
+   "file": "ADP.2025-11-17T15:42:16.858.fits",
+   "wave_range_nm": [
+    949.5529598612453,
+    1120.5247419504703
+   ]
+  },
+  {
+   "instrument": "CRIRES",
+   "mjd": 60001.06628672,
+   "file": "ADP.2025-06-05T18:13:53.751.fits",
+   "wave_range_nm": [
+    949.552042379465,
+    1120.5373782429326
+   ]
+  },
+  {
+   "instrument": "CRIRES",
+   "mjd": 59973.14117152,
+   "file": "ADP.2025-11-17T15:42:16.861.fits",
+   "wave_range_nm": [
+    949.5529598612453,
+    1120.5247419504703
+   ]
+  },
+  {
+   "instrument": "CRIRES",
+   "mjd": 59973.15310667,
+   "file": "ADP.2025-11-17T15:42:16.864.fits",
+   "wave_range_nm": [
+    949.5524528589245,
+    1120.5343254954112
+   ]
+  },
+  {
+   "instrument": "KMOS",
+   "mjd": 60295.10200918,
+   "file": "",
+   "wave_range_nm": [
+    1949.9877473572226,
+    2492.9809564491684
+   ]
+  }
+ ],
+ "failed": []
+}

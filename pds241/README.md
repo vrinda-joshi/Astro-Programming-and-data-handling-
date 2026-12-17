@@ -41,3 +41,44 @@ Each archive is queried on its own. If one fails, it is reported in the summary 
 * ZTF has no detections within 1.5″.
 * SIMBAD and VizieR (CDS) returned "page unavailable" when this was run. The script falls back to
   the MAST name resolver. Re-running later also adds `sed_vizier.png` (every VizieR photometric point).
+
+## ESO Science Archive (`eso_archive.py`, outputs in `data/eso/`)
+
+```
+python eso_archive.py            # reduced products + plots (~4 GB download, mostly VPHAS+ tiles and the KMOS cube)
+python eso_archive.py --raw      # also download the 55 raw frames
+```
+
+Searched within 5″ of the Gaia position: 58 reduced (Phase 3) products and 55 raw science frames.
+
+| Instrument | Data | Plot |
+|---|---|---|
+| X-shooter (2009-12-21, prog. 084.C-0952) | 6 flux-calibrated spectra, 300–2480 nm (UVB/VIS/NIR, 2 exposures) | `eso_spectra_overview.png`, `eso_line_profiles.png` |
+| UVES (2022-11-06, prog. 110.23QS.003) | 2 spectra, 302–388 and 373–500 nm | same |
+| CRIRES+ (2023-01-29, 2023-02-26, prog. 110.23QS.004) | 7 spectra, 950–1121 nm (Y band) | same |
+| KMOS (2023-12-17) | K-band mosaic data cube, about 65″ × 43″ | `kmos_cube.png` (continuum, Brγ and H₂ maps, target spectrum) |
+| VST/OmegaCAM (VPHAS+) | u, g, r, i, Hα images and source lists | `vphas_cutouts.png` (1′ cutouts) |
+| ALMA (target WB89_952) | 12 data cubes | not downloaded: served by the ALMA archive, which this script does not reach |
+| VISIR (2006) | 3 raw frames only | listed in `eso_raw_frames.csv` |
+
+**There are no FEROS data for this star in the ESO archive, reduced or raw.**
+
+Tables: `eso_phase3_products.csv` and `eso_raw_frames.csv` (everything found), `spec_*.ecsv` (each spectrum as
+wavelength in nm and flux), `kmos_target_spectrum.ecsv`, `vphas_cutout_*.fits`, `eso_summary.json`.
+
+What the spectra show (by eye, not measured):
+* Broad Balmer absorption (Hγ, Hδ, Hβ) and He I 4471/5876/6678 absorption, as expected for an early-B star. This agrees with the
+  Gaia Teff of about 17 000 K.
+* Hα, Paβ and Brγ are in emission with double peaks, the signature of circumstellar gas (a disk).
+* Very strong interstellar Na D lines, consistent with A_G ≈ 2.5.
+* He I 10830 (CRIRES+) has a deep absorption next to an emission peak. Check it against telluric lines and
+  the raw frames before interpreting it.
+* The star sits inside an Hα nebula (VPHAS+), with extended Brγ emission around it (KMOS), i.e. an H II region.
+
+Caveats:
+* Spikes in the plots are removed for display only (5σ from an 11-pixel running median). The saved `spec_*.ecsv`
+  files are unaltered.
+* The KMOS cube's coordinates put the Gaia position 4.9″ from the brightest K-band source. The spectrum is extracted at that
+  source (a 1″ radius aperture), on the assumption that the cube's WCS is off. The extracted flux, about 1.5×10⁻¹⁴ erg s⁻¹ cm⁻² Å⁻¹
+  at 2.2 µm, is about 3× below 2MASS K. The small aperture loses some flux.
+* Spectra with archive S/N below 10 are left out of the plots (one X-shooter NIR spectrum and the noisiest CRIRES+ ones).
