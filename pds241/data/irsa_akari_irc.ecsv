@@ -1,0 +1,153 @@
+# %ECSV 1.0
+# ---
+# datatype:
+# - {name: objid, datatype: int64, description: Internal Object ID}
+# - name: objname
+#   datatype: string
+#   description: Source Identifier
+#   meta: !!omap
+#   - {_votable_string_dtype: char}
+#   - {_votable_arraysize: '*'}
+#   subtype: json
+# - name: ra
+#   unit: deg
+#   datatype: float64
+#   format: '{:.6f}'
+#   description: Right Ascension (J2000)
+#   meta: !!omap
+#   - {ucd: pos.eq.ra;meta.main}
+#   - {precision: F6}
+# - name: dec
+#   unit: deg
+#   datatype: float64
+#   format: '{:.6f}'
+#   description: Declination (J2000)
+#   meta: !!omap
+#   - {ucd: pos.eq.dec;meta.main}
+#   - {precision: F6}
+# - name: poserrmj
+#   unit: arcsec
+#   datatype: float32
+#   format: '{:.6f}'
+#   description: Position error major axis
+#   meta: !!omap
+#   - {precision: F6}
+# - name: poserrmi
+#   unit: arcsec
+#   datatype: float32
+#   format: '{:.6f}'
+#   description: Position error minor axis
+#   meta: !!omap
+#   - {precision: F6}
+# - name: poserrpa
+#   unit: deg
+#   datatype: float32
+#   format: '{:.6f}'
+#   description: Position error Position Angle
+#   meta: !!omap
+#   - {precision: F6}
+# - name: flux09
+#   unit: Jy
+#   datatype: float32
+#   format: '{:.6f}'
+#   description: Flux density in S9W
+#   meta: !!omap
+#   - {precision: F6}
+# - name: flux18
+#   unit: Jy
+#   datatype: float32
+#   format: '{:.6f}'
+#   description: Flux density in L18W
+#   meta: !!omap
+#   - {precision: F6}
+# - name: ferr09
+#   unit: Jy
+#   datatype: float32
+#   format: '{:.6f}'
+#   description: Flux error in S9W
+#   meta: !!omap
+#   - {precision: F6}
+# - name: ferr18
+#   unit: Jy
+#   datatype: float32
+#   format: '{:.6f}'
+#   description: Flux error in L18W
+#   meta: !!omap
+#   - {precision: F6}
+# - {name: fqual09, datatype: int64, description: Flux quality flag for S9W}
+# - {name: fqual18, datatype: int64, description: Flux quality flag for L18W}
+# - name: flags09
+#   datatype: string
+#   description: Bit flags data quality for S9W
+#   meta: !!omap
+#   - {_votable_string_dtype: char}
+#   - {_votable_arraysize: '*'}
+#   subtype: json
+# - name: flags18
+#   datatype: string
+#   description: Bit flags data quality for L18W
+#   meta: !!omap
+#   - {_votable_string_dtype: char}
+#   - {_votable_arraysize: '*'}
+#   subtype: json
+# - {name: nscanc09, datatype: int64, description: nScanConfirm for S9W}
+# - {name: nscanc18, datatype: int64, description: nScanConfirm for L18W}
+# - {name: nscanp09, datatype: int64, description: nScanPossible for S9W}
+# - {name: nscanp18, datatype: int64, description: nScanPossible for L18W}
+# - {name: mconf09, datatype: int64, description: Months confirmation flag for S9W}
+# - {name: mconf18, datatype: int64, description: Months confirmation flag for L18W}
+# - {name: ndens09, datatype: int64, description: Number of neighboring sources for S9W}
+# - {name: ndens18, datatype: int64, description: Number of neighboring sources for L18W}
+# - {name: extended09, datatype: int64, description: Extended source flag for S9W}
+# - {name: extended18, datatype: int64, description: Extended source flag for L18W}
+# - name: mean_ab09
+#   unit: arcsec
+#   datatype: float32
+#   format: '{:.6f}'
+#   description: Average of major and minor axes for S9W
+#   meta: !!omap
+#   - {precision: F6}
+# - name: mean_ab18
+#   unit: arcsec
+#   datatype: float32
+#   format: '{:.6f}'
+#   description: Average of major and minor axes for L18W
+#   meta: !!omap
+#   - {precision: F6}
+# - {name: ndata_pos, datatype: int64, description: Number of events used for positional calculation}
+# - {name: ndata09, datatype: int64, description: Number of events contributing to FLUX09}
+# - {name: ndata18, datatype: int64, description: Number of events contributing to FLUX18}
+# - name: x
+#   datatype: float64
+#   format: '{:.16f}'
+#   description: Unit sphere (x,y,z) position x value
+#   meta: !!omap
+#   - {ucd: pos.cartesian.x}
+#   - {precision: F16}
+# - name: y
+#   datatype: float64
+#   format: '{:.16f}'
+#   description: Unit sphere (x,y,z) position y value
+#   meta: !!omap
+#   - {ucd: pos.cartesian.y}
+#   - {precision: F16}
+# - name: z
+#   datatype: float64
+#   format: '{:.16f}'
+#   description: Unit sphere (x,y,z) position z value
+#   meta: !!omap
+#   - {ucd: pos.cartesian.z}
+#   - {precision: F16}
+# - name: spt_ind
+#   datatype: int64
+#   description: spatial index
+#   meta: !!omap
+#   - {ucd: pos.HTM}
+# - name: cntr
+#   datatype: int64
+#   description: entry counter (key) number (unique within table)
+#   meta: !!omap
+#   - {ucd: meta.record;meta.main}
+# schema: astropy-2.0
+objid objname ra dec poserrmj poserrmi poserrpa flux09 flux18 ferr09 ferr18 fqual09 fqual18 flags09 flags18 nscanc09 nscanc18 nscanp09 nscanp18 mconf09 mconf18 ndens09 ndens18 extended09 extended18 mean_ab09 mean_ab18 ndata_pos ndata09 ndata18 x y z spt_ind cntr
+200111378 """0708389-041904""" 107.16224 -4.31805 0.73 0.18 103.9 "" 43.51 "" 0.0175 0 3 """ffff""" """0000""" 0 5 2 5 "" 1 "" 0 "" 1 "" 11.6 5 0 3 -0.2942408318130351 0.9527608917685002 -0.075292868257662 110020231 111378

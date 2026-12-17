@@ -1,0 +1,297 @@
+# %ECSV 1.0
+# ---
+# datatype:
+# - name: name
+#   datatype: string
+#   description: Name (based on galactic position)
+#   meta: !!omap
+#   - {_votable_string_dtype: char}
+#   - {_votable_arraysize: '*'}
+#   subtype: json
+# - name: ra
+#   unit: deg
+#   datatype: float64
+#   format: '{:.4f}'
+#   description: Right Ascension J2000
+#   meta: !!omap
+#   - {ucd: pos.eq.ra;meta.main}
+#   - {precision: F4}
+# - name: dec
+#   unit: deg
+#   datatype: float64
+#   format: '{:.4f}'
+#   description: Declination J2000
+#   meta: !!omap
+#   - {ucd: pos.eq.dec;meta.main}
+#   - {precision: F4}
+# - name: epos
+#   unit: arcsec
+#   datatype: float32
+#   format: '{:.1f}'
+#   description: 1-sigma in-scan position uncertainty
+#   meta: !!omap
+#   - {precision: F1}
+# - name: xpos
+#   unit: arcsec
+#   datatype: float32
+#   format: '{:.1f}'
+#   description: 1-sigma cross-scan position uncertainty
+#   meta: !!omap
+#   - {precision: F1}
+# - name: pospa
+#   unit: deg
+#   datatype: float32
+#   format: '{:.1f}'
+#   description: in-scan position angle East of North
+#   meta: !!omap
+#   - {precision: F1}
+# - {name: nscan, datatype: int64, description: Number of total scan sightings}
+# - name: b1
+#   unit: Jy
+#   datatype: float64
+#   format: '{:.4g}'
+#   description: Flux density in B1 band
+#   meta: !!omap
+#   - {precision: E4}
+# - {name: q_b1, datatype: int64, description: Band B1 quality}
+# - name: e_b1
+#   datatype: float32
+#   format: '{:.1f}'
+#   description: flux uncertainty 1-sigma
+#   meta: !!omap
+#   - {precision: F1}
+# - name: b1snim
+#   datatype: float32
+#   format: '{:.1f}'
+#   description: Band B1 image extraction SNR
+#   meta: !!omap
+#   - {precision: F1}
+# - name: b1snpsx
+#   datatype: float32
+#   format: '{:.1f}'
+#   description: Band B1 point source extractor SNR
+#   meta: !!omap
+#   - {precision: F1}
+# - {name: o_b1, datatype: int64, description: Number of sightings in Band B1}
+# - name: b1var
+#   datatype: float32
+#   format: '{:.1f}'
+#   description: Variation in Band B1 measurements
+#   meta: !!omap
+#   - {precision: F1}
+# - name: b2
+#   unit: Jy
+#   datatype: float64
+#   format: '{:.4g}'
+#   description: Flux density in B2 band
+#   meta: !!omap
+#   - {precision: E4}
+# - {name: q_b2, datatype: int64, description: Band B2 quality}
+# - name: e_b2
+#   datatype: float32
+#   format: '{:.1f}'
+#   description: flux uncertainty 1-sigma
+#   meta: !!omap
+#   - {precision: F1}
+# - name: b2snim
+#   datatype: float32
+#   format: '{:.1f}'
+#   description: Band B2 image extraction SNR
+#   meta: !!omap
+#   - {precision: F1}
+# - name: b2snpsx
+#   datatype: float32
+#   format: '{:.1f}'
+#   description: Band B2 point source extractor SNR
+#   meta: !!omap
+#   - {precision: F1}
+# - {name: o_b2, datatype: int64, description: Number of sightings in Band B2}
+# - name: b2var
+#   datatype: float32
+#   format: '{:.1f}'
+#   description: Variation in Band B2 measurements
+#   meta: !!omap
+#   - {precision: F1}
+# - name: a
+#   unit: Jy
+#   datatype: float64
+#   format: '{:.4g}'
+#   description: Flux density in A band
+#   meta: !!omap
+#   - {precision: E4}
+# - {name: q_a, datatype: int64, description: Band A quality}
+# - name: e_a
+#   datatype: float32
+#   format: '{:.1f}'
+#   description: flux uncertainty 1-sigma
+#   meta: !!omap
+#   - {precision: F1}
+# - name: asnim
+#   datatype: float32
+#   format: '{:.1f}'
+#   description: Band A image extraction SNR
+#   meta: !!omap
+#   - {precision: F1}
+# - name: asnpsx
+#   datatype: float32
+#   format: '{:.1f}'
+#   description: Band A point source extractor SNR
+#   meta: !!omap
+#   - {precision: F1}
+# - {name: o_a, datatype: int64, description: Number of sightings in Band A}
+# - name: avar
+#   datatype: float32
+#   format: '{:.1f}'
+#   description: Variation in Band A measurements
+#   meta: !!omap
+#   - {precision: F1}
+# - name: c
+#   unit: Jy
+#   datatype: float64
+#   format: '{:.4g}'
+#   description: Flux density in C band
+#   meta: !!omap
+#   - {precision: E4}
+# - {name: q_c, datatype: int64, description: Band C quality}
+# - name: e_c
+#   datatype: float32
+#   format: '{:.1f}'
+#   description: flux uncertainty 1-sigma
+#   meta: !!omap
+#   - {precision: F1}
+# - name: csnim
+#   datatype: float32
+#   format: '{:.1f}'
+#   description: Band C image extraction SNR
+#   meta: !!omap
+#   - {precision: F1}
+# - name: csnpsx
+#   datatype: float32
+#   format: '{:.1f}'
+#   description: Band C point source extractor SNR
+#   meta: !!omap
+#   - {precision: F1}
+# - {name: o_c, datatype: int64, description: Number of sightings in Band C}
+# - name: cvar
+#   datatype: float32
+#   format: '{:.1f}'
+#   description: Variation in Band C measurements
+#   meta: !!omap
+#   - {precision: F1}
+# - name: d
+#   unit: Jy
+#   datatype: float64
+#   format: '{:.4g}'
+#   description: Flux density in D band
+#   meta: !!omap
+#   - {precision: E4}
+# - {name: q_d, datatype: int64, description: Band D quality}
+# - name: e_d
+#   datatype: float32
+#   format: '{:.1f}'
+#   description: flux uncertainty 1-sigma
+#   meta: !!omap
+#   - {precision: F1}
+# - name: dsnim
+#   datatype: float32
+#   format: '{:.1f}'
+#   description: Band D image extraction SNR
+#   meta: !!omap
+#   - {precision: F1}
+# - name: dsnpsx
+#   datatype: float32
+#   format: '{:.1f}'
+#   description: Band D point source extractor SNR
+#   meta: !!omap
+#   - {precision: F1}
+# - {name: o_d, datatype: int64, description: Number of sightings in Band D}
+# - name: dvar
+#   datatype: float32
+#   format: '{:.1f}'
+#   description: Variation in Band D measurements
+#   meta: !!omap
+#   - {precision: F1}
+# - name: e
+#   unit: Jy
+#   datatype: float64
+#   format: '{:.4g}'
+#   description: Flux density in E band
+#   meta: !!omap
+#   - {precision: E4}
+# - {name: q_e, datatype: int64, description: Band E quality}
+# - name: e_e
+#   datatype: float32
+#   format: '{:.1f}'
+#   description: flux uncertainty 1-sigma
+#   meta: !!omap
+#   - {precision: F1}
+# - name: esnim
+#   datatype: float32
+#   format: '{:.1f}'
+#   description: Band E image extraction SNR
+#   meta: !!omap
+#   - {precision: F1}
+# - name: esnpsx
+#   datatype: float32
+#   format: '{:.1f}'
+#   description: Band E point source extractor SNR
+#   meta: !!omap
+#   - {precision: F1}
+# - {name: o_e, datatype: int64, description: Number of sightings in Band E}
+# - name: evar
+#   datatype: float32
+#   format: '{:.1f}'
+#   description: Variation in Band E measurements
+#   meta: !!omap
+#   - {precision: F1}
+# - {name: varb1, datatype: int32, description: Band B1 variability flag}
+# - {name: varb2, datatype: int32, description: Band B2 variability flag}
+# - {name: vara, datatype: int32, description: Band A  variability flag}
+# - {name: varc, datatype: int32, description: Band C  variability flag}
+# - {name: vard, datatype: int32, description: Band D  variability flag}
+# - {name: vare, datatype: int32, description: Band E  variability flag}
+# - {name: confb1, datatype: int32, description: Band B1 confusion flag}
+# - {name: confb2, datatype: int32, description: Band B2 confusion flag}
+# - {name: confa, datatype: int32, description: Band A confusion flag}
+# - {name: confc, datatype: int32, description: Band C confusion flag}
+# - {name: confd, datatype: int32, description: Band D confusion flag}
+# - {name: confe, datatype: int32, description: Band E confusion flag}
+# - {name: relb1, datatype: int32, description: Band B1 reliability flag}
+# - {name: relb2, datatype: int32, description: Band B2 reliability flag}
+# - {name: rela, datatype: int32, description: Band A  reliability flag}
+# - {name: relc, datatype: int32, description: Band C  reliability flag}
+# - {name: reld, datatype: int32, description: Band D  reliability flag}
+# - {name: rele, datatype: int32, description: Band E  reliability flag}
+# - name: x
+#   datatype: float64
+#   format: '{:.6f}'
+#   description: Unit sphere (x,y,z) position x value
+#   meta: !!omap
+#   - {ucd: pos.cartesian.x}
+#   - {precision: F6}
+# - name: y
+#   datatype: float64
+#   format: '{:.6f}'
+#   description: Unit sphere (x,y,z) position y value
+#   meta: !!omap
+#   - {ucd: pos.cartesian.y}
+#   - {precision: F6}
+# - name: z
+#   datatype: float64
+#   format: '{:.6f}'
+#   description: Unit sphere (x,y,z) position z value
+#   meta: !!omap
+#   - {ucd: pos.cartesian.z}
+#   - {precision: F6}
+# - name: spt_ind
+#   datatype: int64
+#   description: Spatial (x,y,z) index key
+#   meta: !!omap
+#   - {ucd: pos.HTM}
+# - name: cntr
+#   datatype: int64
+#   meta: !!omap
+#   - {ucd: meta.record;meta.main}
+# schema: astropy-2.0
+name ra dec epos xpos pospa nscan b1 q_b1 e_b1 b1snim b1snpsx o_b1 b1var b2 q_b2 e_b2 b2snim b2snpsx o_b2 b2var a q_a e_a asnim asnpsx o_a avar c q_c e_c csnim csnpsx o_c cvar d q_d e_d dsnim dsnpsx o_d dvar e q_e e_e esnim esnpsx o_e evar varb1 varb2 vara varc vard vare confb1 confb2 confa confc confd confe relb1 relb2 rela relc reld rele x y z spt_ind cntr
+"""G218.7391+01.8465""" 107.1608 -4.3191 0.3 0.4 152.5 6 -18.855 0 -99.0 -999.0 -99.0 0 -99.0 -10.179 0 -99.0 0.9 -99.0 0 -99.0 3.4657 4 4.1 140.1 67.9 6 1.4 8.0099 4 5.0 34.4 12.1 6 3.2 8.0144 4 6.1 43.2 16.9 6 3.0 27.17 4 6.0 57.0 29.7 5 0.7 0 0 0 1 1 0 0 0 0 0 0 0 9 9 2 0 0 1 -0.294216 0.952767 -0.075311 110020202 253839

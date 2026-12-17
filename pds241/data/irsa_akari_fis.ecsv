@@ -1,0 +1,183 @@
+# %ECSV 1.0
+# ---
+# datatype:
+# - {name: objid, datatype: int64, description: Internal Object ID}
+# - name: objname
+#   datatype: string
+#   description: Source Identifier
+#   meta: !!omap
+#   - {_votable_string_dtype: char}
+#   - {_votable_arraysize: '*'}
+#   subtype: json
+# - name: ra
+#   unit: deg
+#   datatype: float64
+#   format: '{:.6f}'
+#   description: Right Ascension (J2000)
+#   meta: !!omap
+#   - {ucd: pos.eq.ra;meta.main}
+#   - {precision: F6}
+# - name: dec
+#   unit: deg
+#   datatype: float64
+#   format: '{:.6f}'
+#   description: Declination (J2000)
+#   meta: !!omap
+#   - {ucd: pos.eq.dec;meta.main}
+#   - {precision: F6}
+# - name: poserrmj
+#   unit: arcsec
+#   datatype: float32
+#   format: '{:.6f}'
+#   description: Position error major axis
+#   meta: !!omap
+#   - {precision: F6}
+# - name: poserrmi
+#   unit: arcsec
+#   datatype: float32
+#   format: '{:.6f}'
+#   description: Position error minor axis
+#   meta: !!omap
+#   - {precision: F6}
+# - name: posserrpa
+#   unit: deg
+#   datatype: float32
+#   format: '{:.6f}'
+#   description: Position error Position Angle
+#   meta: !!omap
+#   - {precision: F6}
+# - name: flux65
+#   unit: Jy
+#   datatype: float32
+#   format: '{:.6f}'
+#   description: Flux density in N60
+#   meta: !!omap
+#   - {precision: F6}
+# - name: flux90
+#   unit: Jy
+#   datatype: float32
+#   format: '{:.6f}'
+#   description: Flux density in WIDE-S
+#   meta: !!omap
+#   - {precision: F6}
+# - name: flux140
+#   unit: Jy
+#   datatype: float32
+#   format: '{:.6f}'
+#   description: Flux density in WIDE-L
+#   meta: !!omap
+#   - {precision: F6}
+# - name: flux160
+#   unit: Jy
+#   datatype: float32
+#   format: '{:.6f}'
+#   description: Flux density in N160
+#   meta: !!omap
+#   - {precision: F6}
+# - name: ferr65
+#   unit: Jy
+#   datatype: float32
+#   format: '{:.6f}'
+#   description: Flux uncertainty in N60
+#   meta: !!omap
+#   - {precision: F6}
+# - name: ferr90
+#   unit: Jy
+#   datatype: float32
+#   format: '{:.6f}'
+#   description: Flux uncertainty in WIDE-S
+#   meta: !!omap
+#   - {precision: F6}
+# - name: ferr140
+#   unit: Jy
+#   datatype: float32
+#   format: '{:.6f}'
+#   description: Flux uncertainty in WIDE-L
+#   meta: !!omap
+#   - {precision: F6}
+# - name: ferr160
+#   unit: Jy
+#   datatype: float32
+#   format: '{:.6f}'
+#   description: Flux uncertainty in N160
+#   meta: !!omap
+#   - {precision: F6}
+# - {name: fqual65, datatype: int64, description: Flux density quality flag for N60}
+# - {name: fqual90, datatype: int64, description: Flux density quality flag for WIDE-S}
+# - {name: fqual140, datatype: int64, description: Flux density quality flag for WIDE-L}
+# - {name: fqual160, datatype: int64, description: Flux density quality flag for N160}
+# - name: flags65
+#   datatype: string
+#   description: Bit flags of data quality for N60
+#   meta: !!omap
+#   - {_votable_string_dtype: char}
+#   - {_votable_arraysize: '*'}
+#   subtype: json
+# - name: flags90
+#   datatype: string
+#   description: Bit flags of data quality for WIDE-S
+#   meta: !!omap
+#   - {_votable_string_dtype: char}
+#   - {_votable_arraysize: '*'}
+#   subtype: json
+# - name: flags140
+#   datatype: string
+#   description: Bit flags of data quality for WIDE-L
+#   meta: !!omap
+#   - {_votable_string_dtype: char}
+#   - {_votable_arraysize: '*'}
+#   subtype: json
+# - name: flags160
+#   datatype: string
+#   description: Bit flags of data quality for N160
+#   meta: !!omap
+#   - {_votable_string_dtype: char}
+#   - {_votable_arraysize: '*'}
+#   subtype: json
+# - {name: nscanc65, datatype: int64, description: nScanConfirm for N60}
+# - {name: nscanc90, datatype: int64, description: nScanConfirm for WIDE-S}
+# - {name: nscanc140, datatype: int64, description: nScanConfirm for WIDE-L}
+# - {name: nscanc160, datatype: int64, description: nScanConfirm for N160}
+# - {name: nscanp65, datatype: int64, description: nScanPossible for N60}
+# - {name: nscanp90, datatype: int64, description: nScanPossible for WIDE-S}
+# - {name: nscanp140, datatype: int64, description: nScanPossible for WIDE-L}
+# - {name: nscanp160, datatype: int64, description: nScanPossible for N160}
+# - {name: mconf65, datatype: int64, description: Months confirmation flag for N60}
+# - {name: mconf90, datatype: int64, description: Months confirmation flag for WIDE-S}
+# - {name: mconf140, datatype: int64, description: Months confirmation flag for WIDE-L}
+# - {name: mconf160, datatype: int64, description: Months confirmation flag for N160}
+# - {name: ndens, datatype: int64, description: Number of neighboring sources}
+# - name: x
+#   datatype: float64
+#   format: '{:.16f}'
+#   description: Unit sphere (x,y,z) position x value
+#   meta: !!omap
+#   - {ucd: pos.cartesian.x}
+#   - {precision: F16}
+# - name: y
+#   datatype: float64
+#   format: '{:.16f}'
+#   description: Unit sphere (x,y,z) position y value
+#   meta: !!omap
+#   - {ucd: pos.cartesian.y}
+#   - {precision: F16}
+# - name: z
+#   datatype: float64
+#   format: '{:.16f}'
+#   description: Unit sphere (x,y,z) position z value
+#   meta: !!omap
+#   - {ucd: pos.cartesian.z}
+#   - {precision: F16}
+# - name: spt_ind
+#   datatype: int64
+#   description: spatial index
+#   meta: !!omap
+#   - {ucd: pos.HTM}
+# - name: cntr
+#   datatype: int64
+#   description: entry counter (key) number (unique within table)
+#   meta: !!omap
+#   - {ucd: meta.record;meta.main}
+# schema: astropy-2.0
+objid objname ra dec poserrmj poserrmi posserrpa flux65 flux90 flux140 flux160 ferr65 ferr90 ferr140 ferr160 fqual65 fqual90 fqual140 fqual160 flags65 flags90 flags140 flags160 nscanc65 nscanc90 nscanc140 nscanc160 nscanp65 nscanp90 nscanp140 nscanp160 mconf65 mconf90 mconf140 mconf160 ndens x y z spt_ind cntr
+3160537 """0708386-041904""" 107.16077 -4.31773 6.0 6.0 0.0 987.1 1371.0 360.3 446.0 18.3 "" 40.9 18.2 1 0 3 3 """0000""" """FFFF""" """0000""" """0000""" 2 0 6 6 4 0 6 6 0 "" 1 1 5 -0.2942165114287328 0.9527688423765334 -0.0752872990562607 110020231 160537

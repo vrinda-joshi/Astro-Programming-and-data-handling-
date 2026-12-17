@@ -1,0 +1,323 @@
+# %ECSV 1.0
+# ---
+# datatype:
+# - name: unwise_objid
+#   datatype: string
+#   description: unique object ID
+#   meta: !!omap
+#   - {ucd: meta.id;meta.main}
+#   - {_votable_string_dtype: char}
+#   - {_votable_arraysize: '*'}
+#   subtype: json
+# - name: ra
+#   unit: deg
+#   datatype: float64
+#   format: '{:.8f}'
+#   description: 'right ascension: W1 position, if available; otherwise W2 position'
+#   meta: !!omap
+#   - {ucd: pos.eq.ra;meta.main}
+#   - {precision: F8}
+# - name: dec
+#   unit: deg
+#   datatype: float64
+#   format: '{:.8f}'
+#   description: 'declination: W1 position, if available; otherwise W2 position'
+#   meta: !!omap
+#   - {ucd: pos.eq.dec;meta.main}
+#   - {precision: F8}
+# - name: ra_1
+#   unit: deg
+#   datatype: float64
+#   format: '{:.8f}'
+#   description: right ascension, band 1
+#   meta: !!omap
+#   - {precision: F8}
+# - name: dec_1
+#   unit: deg
+#   datatype: float64
+#   format: '{:.8f}'
+#   description: declination, band 1
+#   meta: !!omap
+#   - {precision: F8}
+# - name: ra_2
+#   unit: deg
+#   datatype: float64
+#   format: '{:.8f}'
+#   description: right ascension, band 2
+#   meta: !!omap
+#   - {precision: F8}
+# - name: dec_2
+#   unit: deg
+#   datatype: float64
+#   format: '{:.8f}'
+#   description: declination, band 2
+#   meta: !!omap
+#   - {precision: F8}
+# - name: x_1
+#   unit: pix
+#   datatype: float64
+#   format: '{:.4f}'
+#   description: x coordinate, band 1
+#   meta: !!omap
+#   - {precision: F4}
+# - name: dx_1
+#   unit: pix
+#   datatype: float64
+#   format: '{:.5g}'
+#   description: uncertainty in x_1
+#   meta: !!omap
+#   - {precision: E5}
+# - name: x_2
+#   unit: pix
+#   datatype: float64
+#   format: '{:.4f}'
+#   description: x coordinate, band 2
+#   meta: !!omap
+#   - {precision: F4}
+# - name: dx_2
+#   unit: pix
+#   datatype: float64
+#   format: '{:.5g}'
+#   description: uncertainty in x_2
+#   meta: !!omap
+#   - {precision: E5}
+# - name: y_1
+#   unit: pix
+#   datatype: float64
+#   format: '{:.4f}'
+#   description: y coordinate, band 1
+#   meta: !!omap
+#   - {precision: F4}
+# - name: dy_1
+#   unit: pix
+#   datatype: float64
+#   format: '{:.5g}'
+#   description: uncertainty in y_1
+#   meta: !!omap
+#   - {precision: E5}
+# - name: y_2
+#   unit: pix
+#   datatype: float64
+#   format: '{:.4f}'
+#   description: y coordinate, band 2
+#   meta: !!omap
+#   - {precision: F4}
+# - name: dy_2
+#   unit: pix
+#   datatype: float64
+#   format: '{:.5g}'
+#   description: uncertainty in y_2
+#   meta: !!omap
+#   - {precision: E5}
+# - name: flux_1
+#   unit: '''nMgy'''
+#   datatype: float64
+#   format: '{:.4g}'
+#   description: flux, band 1
+#   meta: !!omap
+#   - {ucd: phot.flux;em.IR.3-4um}
+#   - {precision: E4}
+# - name: dflux_1
+#   unit: '''nMgy'''
+#   datatype: float64
+#   format: '{:.4g}'
+#   description: statistical uncertainty in flux_1
+#   meta: !!omap
+#   - {ucd: stat.error;phot.flux;em.IR.3-4um}
+#   - {precision: E4}
+# - name: flux_2
+#   unit: '''nMgy'''
+#   datatype: float64
+#   format: '{:.4g}'
+#   description: flux, band 2
+#   meta: !!omap
+#   - {ucd: phot.flux;em.IR.4-8um}
+#   - {precision: E4}
+# - name: dflux_2
+#   unit: '''nMgy'''
+#   datatype: float64
+#   format: '{:.4g}'
+#   description: statistical uncertainty in flux_2
+#   meta: !!omap
+#   - {ucd: stat.error;phot.flux;em.IR.4-8um}
+#   - {precision: E4}
+# - name: fluxlbs_1
+#   unit: '''nMgy'''
+#   datatype: float64
+#   format: '{:.4g}'
+#   description: local-background-subtracted flux, band 1
+#   meta: !!omap
+#   - {precision: E4}
+# - name: dfluxlbs_1
+#   unit: '''nMgy'''
+#   datatype: float64
+#   format: '{:.4g}'
+#   description: uncertainty in fluxlbs_1
+#   meta: !!omap
+#   - {precision: E4}
+# - name: fluxlbs_2
+#   unit: '''nMgy'''
+#   datatype: float64
+#   format: '{:.4g}'
+#   description: local-background-subtracted flux, band 2
+#   meta: !!omap
+#   - {precision: E4}
+# - name: dfluxlbs_2
+#   unit: '''nMgy'''
+#   datatype: float64
+#   format: '{:.4g}'
+#   description: uncertainty in fluxlbs_2
+#   meta: !!omap
+#   - {precision: E4}
+# - name: qf_1
+#   datatype: float64
+#   format: '{:.3f}'
+#   description: quality factor, band 1
+#   meta: !!omap
+#   - {precision: F3}
+# - name: qf_2
+#   datatype: float64
+#   format: '{:.3f}'
+#   description: quality factor, band 2
+#   meta: !!omap
+#   - {precision: F3}
+# - name: rchi2_1
+#   datatype: float64
+#   format: '{:.3f}'
+#   description: average chi^2 per pixel, weighted by PSF, band 1
+#   meta: !!omap
+#   - {precision: F3}
+# - name: rchi2_2
+#   datatype: float64
+#   format: '{:.3f}'
+#   description: average chi^2 per pixel, weighted by PSF, band 2
+#   meta: !!omap
+#   - {precision: F3}
+# - name: fracflux_1
+#   datatype: float64
+#   format: '{:.2f}'
+#   description: fraction of flux in this object's PSF that comes from this object, band 1
+#   meta: !!omap
+#   - {precision: F2}
+# - name: fracflux_2
+#   datatype: float64
+#   format: '{:.2f}'
+#   description: fraction of flux in this object's PSF that comes from this object, band 2
+#   meta: !!omap
+#   - {precision: F2}
+# - name: spread_model_1
+#   datatype: float64
+#   format: '{:.3f}'
+#   description: SExtractor spread_model parameter, band 1
+#   meta: !!omap
+#   - {precision: F3}
+# - name: dspread_model_1
+#   datatype: float64
+#   format: '{:.4f}'
+#   description: uncertainty in spread_model_1
+#   meta: !!omap
+#   - {precision: F4}
+# - name: spread_model_2
+#   datatype: float64
+#   format: '{:.3f}'
+#   description: SExtractor spread_model parameter, band 2
+#   meta: !!omap
+#   - {precision: F3}
+# - name: dspread_model_2
+#   datatype: float64
+#   format: '{:.4f}'
+#   description: uncertainty in spread_model_2
+#   meta: !!omap
+#   - {precision: F4}
+# - name: fwhm_1
+#   unit: pix
+#   datatype: float64
+#   format: '{:.3f}'
+#   description: full-width at half-maximum of PSF, band 2
+#   meta: !!omap
+#   - {precision: F3}
+# - name: fwhm_2
+#   unit: pix
+#   datatype: float64
+#   format: '{:.3f}'
+#   description: full-width at half-maximum of PSF, band 2
+#   meta: !!omap
+#   - {precision: F3}
+# - name: sky_1
+#   unit: '''nMgy'''
+#   datatype: float64
+#   format: '{:.1f}'
+#   description: sky, band 1
+#   meta: !!omap
+#   - {precision: F1}
+# - name: sky_2
+#   unit: '''nMgy'''
+#   datatype: float64
+#   format: '{:.1f}'
+#   description: sky, band 2
+#   meta: !!omap
+#   - {precision: F1}
+# - {name: nm_1, datatype: int64, description: 'number of single-exposure images of this part of sky in coadd, band 1'}
+# - {name: nm_2, datatype: int64, description: 'number of single-exposure images of this part of sky in coadd, band 2'}
+# - {name: primary_1, datatype: int64, description: 'primary region of coadd flag, band 1'}
+# - {name: primary_2, datatype: int64, description: 'primary region of coadd flag, band 2'}
+# - {name: primary, datatype: int64, description: primary region of coadd flag}
+# - {name: flags_unwise_1, datatype: int64, description: 'unWISE Coadd Flags flags at central pixel, band 1'}
+# - {name: flags_unwise_2, datatype: int64, description: 'unWISE Coadd Flags flags at central pixel, band 2'}
+# - {name: flags_info_1, datatype: int64, description: 'additional informational flags at central pixel, band 1'}
+# - {name: flags_info_2, datatype: int64, description: 'additional informational flags at central pixel, band 2'}
+# - name: coadd_id
+#   datatype: string
+#   description: coadd ID
+#   meta: !!omap
+#   - {_votable_string_dtype: char}
+#   - {_votable_arraysize: '*'}
+#   subtype: json
+# - name: unwise_detid_1
+#   datatype: string
+#   description: unique detection ID, band 1
+#   meta: !!omap
+#   - {_votable_string_dtype: char}
+#   - {_votable_arraysize: '*'}
+#   subtype: json
+# - name: unwise_detid_2
+#   datatype: string
+#   description: unique detection ID, band 2
+#   meta: !!omap
+#   - {_votable_string_dtype: char}
+#   - {_votable_arraysize: '*'}
+#   subtype: json
+# - name: cntr
+#   datatype: int64
+#   description: unique entry counter (key) number
+#   meta: !!omap
+#   - {ucd: meta.record;meta.main}
+# - name: x
+#   datatype: float64
+#   format: '{:.16f}'
+#   description: unit sphere (x,y,z) position x value
+#   meta: !!omap
+#   - {ucd: pos.cartesian.x}
+#   - {precision: F16}
+# - name: y
+#   datatype: float64
+#   format: '{:.16f}'
+#   description: unit sphere (x,y,z) position y value
+#   meta: !!omap
+#   - {ucd: pos.cartesian.y}
+#   - {precision: F16}
+# - name: z
+#   datatype: float64
+#   format: '{:.16f}'
+#   description: unit sphere (x,y,z) position z value
+#   meta: !!omap
+#   - {ucd: pos.cartesian.z}
+#   - {precision: F16}
+# - name: htm20
+#   datatype: int64
+#   description: Level 20 HTM  spatial index key
+#   meta: !!omap
+#   - {ucd: pos.HTM}
+# schema: astropy-2.0
+unwise_objid ra dec ra_1 dec_1 ra_2 dec_2 x_1 dx_1 x_2 dx_2 y_1 dy_1 y_2 dy_2 flux_1 dflux_1 flux_2 dflux_2 fluxlbs_1 dfluxlbs_1 fluxlbs_2 dfluxlbs_2 qf_1 qf_2 rchi2_1 rchi2_2 fracflux_1 fracflux_2 spread_model_1 dspread_model_1 spread_model_2 dspread_model_2 fwhm_1 fwhm_2 sky_1 sky_2 nm_1 nm_2 primary_1 primary_2 primary flags_unwise_1 flags_unwise_2 flags_info_1 flags_info_2 coadd_id unwise_detid_1 unwise_detid_2 cntr x y z htm20
+"""1078m046o0032334""" 107.161505 -4.3182021 107.161505 -4.3182021 107.16121676 -4.31811326 1317.814 0.000603926 1317.93 0.000440359 1919.7153 0.000571273 1920.0917 0.000566203 242250.0 95.792 5722100.0 3126.1 241050.0 96.692 5512800.0 3589.5 1.0 0.128 3233.141 2800.798 0.73 0.5 0.002 0.0 -0.003 0.0 2.631 2.846 501.8 1163.0 140 133 1 1 1 1 97 8 24 """1078m046""" """1078m046w1o0034223""" """1078m046w2o0028323""" 600061891 -0.294228550655 0.95276447528 -0.075295515302 9932984586287

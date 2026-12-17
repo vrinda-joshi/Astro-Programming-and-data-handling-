@@ -1,0 +1,492 @@
+# %ECSV 1.0
+# ---
+# datatype:
+# - name: denisid
+#   datatype: string
+#   description: DENIS designation
+#   meta: !!omap
+#   - {_votable_string_dtype: char}
+#   - {_votable_arraysize: '*'}
+#   subtype: json
+# - {name: image, datatype: int64, description: Image number of the DENIS image containing the object}
+# - {name: strip, datatype: int64, description: Strip number of the DENIS strip containing the object}
+# - name: ra
+#   unit: deg
+#   datatype: float64
+#   format: '{:.6f}'
+#   description: Right Ascension (J2000)
+#   meta: !!omap
+#   - {ucd: pos.eq.ra;meta.main}
+#   - {precision: F6}
+# - name: dec
+#   unit: deg
+#   datatype: float64
+#   format: '{:.6f}'
+#   description: Declination (J2000)
+#   meta: !!omap
+#   - {ucd: pos.eq.dec;meta.main}
+#   - {precision: F6}
+# - name: ipsf
+#   unit: mag
+#   datatype: float32
+#   format: '{:.3f}'
+#   description: PSF-fit magnitude in I-band
+#   meta: !!omap
+#   - {precision: F3}
+# - name: e_ipsf
+#   unit: mag
+#   datatype: float32
+#   format: '{:.2f}'
+#   description: Error in PSF-fit magnitude in I-band
+#   meta: !!omap
+#   - {precision: F2}
+# - name: jpsf
+#   unit: mag
+#   datatype: float32
+#   format: '{:.3f}'
+#   description: PSF-fit magnitude in J-band
+#   meta: !!omap
+#   - {precision: F3}
+# - name: e_jpsf
+#   unit: mag
+#   datatype: float32
+#   format: '{:.2f}'
+#   description: Error in PSF-fit magnitude in J-band
+#   meta: !!omap
+#   - {precision: F2}
+# - name: kpsf
+#   unit: mag
+#   datatype: float32
+#   format: '{:.3f}'
+#   description: PSF-fit magnitude in Ks-band
+#   meta: !!omap
+#   - {precision: F3}
+# - name: e_kpsf
+#   unit: mag
+#   datatype: float32
+#   format: '{:.2f}'
+#   description: Error in PSF-fit magnitude in Ks-band
+#   meta: !!omap
+#   - {precision: F2}
+# - name: iap55
+#   unit: mag
+#   datatype: float32
+#   format: '{:.3f}'
+#   description: I-band magnitude measured in 5.5-arcsec aperture
+#   meta: !!omap
+#   - {precision: F3}
+# - name: e_iap55
+#   unit: mag
+#   datatype: float32
+#   format: '{:.2f}'
+#   description: Error in 5.5-arcsec aperture magnitude at I-band
+#   meta: !!omap
+#   - {precision: F2}
+# - name: jap55
+#   unit: mag
+#   datatype: float32
+#   format: '{:.3f}'
+#   description: J-band magnitude measured in 5.5-arcsec aperture
+#   meta: !!omap
+#   - {precision: F3}
+# - name: e_jap55
+#   unit: mag
+#   datatype: float32
+#   format: '{:.2f}'
+#   description: Error in 5.5-arcsec aperture magnitude at J-band
+#   meta: !!omap
+#   - {precision: F2}
+# - name: kap55
+#   unit: mag
+#   datatype: float32
+#   format: '{:.3f}'
+#   description: Ks-band magnitude measured in 5.5-arcsec aperture
+#   meta: !!omap
+#   - {precision: F3}
+# - name: e_kap55
+#   unit: mag
+#   datatype: float32
+#   format: '{:.2f}'
+#   description: Error in 5.5-arcsec aperture magnitude at Ks-band
+#   meta: !!omap
+#   - {precision: F2}
+# - name: iap45
+#   unit: mag
+#   datatype: float32
+#   format: '{:.3f}'
+#   description: I-band magnitude measured in 4.5-arcsec aperture
+#   meta: !!omap
+#   - {precision: F3}
+# - name: e_iap45
+#   unit: mag
+#   datatype: float32
+#   format: '{:.2f}'
+#   description: Error in 4.5-arcsec aperture magnitude at I-band
+#   meta: !!omap
+#   - {precision: F2}
+# - name: jap45
+#   unit: mag
+#   datatype: float32
+#   format: '{:.3f}'
+#   description: J-band magnitude measured in 4.5-arcsec aperture
+#   meta: !!omap
+#   - {precision: F3}
+# - name: e_jap45
+#   unit: mag
+#   datatype: float32
+#   format: '{:.2f}'
+#   description: Error in 4.5-arcsec aperture magnitude at J-band
+#   meta: !!omap
+#   - {precision: F2}
+# - name: kap45
+#   unit: mag
+#   datatype: float32
+#   format: '{:.3f}'
+#   description: K-band magnitude measured in 4.5-arcsec aperture
+#   meta: !!omap
+#   - {precision: F3}
+# - name: e_kap45
+#   unit: mag
+#   datatype: float32
+#   format: '{:.2f}'
+#   description: Error in 4.5-arcsec aperture magnitude at Ks-band
+#   meta: !!omap
+#   - {precision: F2}
+# - name: iap35
+#   unit: mag
+#   datatype: float32
+#   format: '{:.3f}'
+#   description: I-band magnitude measured in 3.5-arcsec aperture
+#   meta: !!omap
+#   - {precision: F3}
+# - name: e_iap35
+#   unit: mag
+#   datatype: float32
+#   format: '{:.2f}'
+#   description: Error in 3.5-arcsec aperture magnitude at I-band
+#   meta: !!omap
+#   - {precision: F2}
+# - name: jap35
+#   unit: mag
+#   datatype: float32
+#   format: '{:.3f}'
+#   description: J-band magnitude measured in 3.5-arcsec aperture
+#   meta: !!omap
+#   - {precision: F3}
+# - name: e_jap35
+#   unit: mag
+#   datatype: float32
+#   format: '{:.2f}'
+#   description: Error in 3.5-arcsec aperture magnitude at J-band
+#   meta: !!omap
+#   - {precision: F2}
+# - name: kap35
+#   unit: mag
+#   datatype: float32
+#   format: '{:.3f}'
+#   description: Ks-band magnitude measured in 3.5-arcsec aperture
+#   meta: !!omap
+#   - {precision: F3}
+# - name: e_kap35
+#   unit: mag
+#   datatype: float32
+#   format: '{:.2f}'
+#   description: Error in 3.5-arcsec aperture magnitude at Ks-band
+#   meta: !!omap
+#   - {precision: F2}
+# - name: iap35c
+#   unit: mag
+#   datatype: float32
+#   format: '{:.3f}'
+#   description: I-band magnitude in 3.5-arcsec corrected aperture
+#   meta: !!omap
+#   - {precision: F3}
+# - name: e_iap35c
+#   unit: mag
+#   datatype: float32
+#   format: '{:.2f}'
+#   description: Error in 3.5-arcsec corrected aperture I-band mag
+#   meta: !!omap
+#   - {precision: F2}
+# - name: jap35c
+#   unit: mag
+#   datatype: float32
+#   format: '{:.3f}'
+#   description: J-band magnitude in 3.5-arcsec corrected aperture
+#   meta: !!omap
+#   - {precision: F3}
+# - name: e_jap35c
+#   unit: mag
+#   datatype: float32
+#   format: '{:.2f}'
+#   description: Error in 3.5-arcsec corrected aperture J-band mag
+#   meta: !!omap
+#   - {precision: F2}
+# - name: kap35c
+#   unit: mag
+#   datatype: float32
+#   format: '{:.3f}'
+#   description: Ks-band magnitude in 3.5-arcsec corrected aperture
+#   meta: !!omap
+#   - {precision: F3}
+# - name: e_kap35c
+#   unit: mag
+#   datatype: float32
+#   format: '{:.2f}'
+#   description: Error in 3.5-arcsec corrected aperture Ks-band mag
+#   meta: !!omap
+#   - {precision: F2}
+# - name: iap25c
+#   unit: mag
+#   datatype: float32
+#   format: '{:.3f}'
+#   description: I-band magnitude in 2.5-arcsec corrected aperture
+#   meta: !!omap
+#   - {precision: F3}
+# - name: e_iap25c
+#   unit: mag
+#   datatype: float32
+#   format: '{:.2f}'
+#   description: Error in 2.5-arcsec corrected aperture I-band mag
+#   meta: !!omap
+#   - {precision: F2}
+# - name: jap25c
+#   unit: mag
+#   datatype: float32
+#   format: '{:.3f}'
+#   description: J-band magnitude in 2.5-arcsec corrected aperture
+#   meta: !!omap
+#   - {precision: F3}
+# - name: e_jap25c
+#   unit: mag
+#   datatype: float32
+#   format: '{:.2f}'
+#   description: Error in 2.5-arcsec corrected aperture J-band mag
+#   meta: !!omap
+#   - {precision: F2}
+# - name: kap25c
+#   unit: mag
+#   datatype: float32
+#   format: '{:.3f}'
+#   description: Ks-band magnitude in 2.5-arcsec corrected aperture
+#   meta: !!omap
+#   - {precision: F3}
+# - name: e_kap25c
+#   unit: mag
+#   datatype: float32
+#   format: '{:.2f}'
+#   description: Error in 2.5-arcsec corrected aperture Ks-band mag
+#   meta: !!omap
+#   - {precision: F2}
+# - name: iap15c
+#   unit: mag
+#   datatype: float32
+#   format: '{:.3f}'
+#   description: I-band magnitude in 1.5-arcsec corrected aperture
+#   meta: !!omap
+#   - {precision: F3}
+# - name: e_iap15c
+#   unit: mag
+#   datatype: float32
+#   format: '{:.2f}'
+#   description: Error in 1.5-arcsec corrected aperture I-band mag
+#   meta: !!omap
+#   - {precision: F2}
+# - name: jap15c
+#   unit: mag
+#   datatype: float32
+#   format: '{:.3f}'
+#   description: J-band magnitude in 1.5-arcsec corrected aperture
+#   meta: !!omap
+#   - {precision: F3}
+# - name: e_jap15c
+#   unit: mag
+#   datatype: float32
+#   format: '{:.2f}'
+#   description: Error in 1.5-arcsec corrected aperture J-band mag
+#   meta: !!omap
+#   - {precision: F2}
+# - name: kap15c
+#   unit: mag
+#   datatype: float32
+#   format: '{:.3f}'
+#   description: Ks-band magnitude in 1.5-arcsec corrected aperture
+#   meta: !!omap
+#   - {precision: F3}
+# - name: e_kap15c
+#   unit: mag
+#   datatype: float32
+#   format: '{:.2f}'
+#   description: Error in 1.5-arcsec corrected aperture Ks-band mag
+#   meta: !!omap
+#   - {precision: F2}
+# - name: rmag
+#   unit: mag
+#   datatype: float32
+#   format: '{:.1f}'
+#   description: R-band magnitude of nearest USNO-A2.0 match
+#   meta: !!omap
+#   - {precision: F1}
+# - name: bmag
+#   unit: mag
+#   datatype: float32
+#   format: '{:.1f}'
+#   description: B-band magnitude of nearest USNO-A2.0 match
+#   meta: !!omap
+#   - {precision: F1}
+# - {name: iqual, datatype: int32, description: Quality flag at I-band}
+# - {name: jqual, datatype: int32, description: Quality flag at J-band}
+# - {name: kqual, datatype: int32, description: Quality flag at Ks-band}
+# - {name: icorr, datatype: int32, description: Correlation to PSF for I-band}
+# - {name: jcorr, datatype: int32, description: Correlation to PSF for J-band}
+# - {name: kcorr, datatype: int32, description: Correlation to PSF for Ks-band}
+# - name: imcor
+#   datatype: float32
+#   format: '{:.2f}'
+#   description: Mean correlation to PSF in I-band
+#   meta: !!omap
+#   - {precision: F2}
+# - name: jmcor
+#   datatype: float32
+#   format: '{:.2f}'
+#   description: Mean correlation to PSF in J-band
+#   meta: !!omap
+#   - {precision: F2}
+# - name: kmcor
+#   datatype: float32
+#   format: '{:.2f}'
+#   description: Mean correlation to PSF in Ks-band
+#   meta: !!omap
+#   - {precision: F2}
+# - name: ixpos
+#   unit: pix
+#   datatype: float32
+#   format: '{:.1f}'
+#   description: Pixel x position at I-band
+#   meta: !!omap
+#   - {precision: F1}
+# - name: iypos
+#   unit: pix
+#   datatype: float32
+#   format: '{:.1f}'
+#   description: Pixel y position at I-band
+#   meta: !!omap
+#   - {precision: F1}
+# - name: jxpos
+#   unit: pix
+#   datatype: float32
+#   format: '{:.1f}'
+#   description: Pixel x position at J-band
+#   meta: !!omap
+#   - {precision: F1}
+# - name: jypos
+#   unit: pix
+#   datatype: float32
+#   format: '{:.1f}'
+#   description: Pixel y position at J-band
+#   meta: !!omap
+#   - {precision: F1}
+# - name: kxpos
+#   unit: pix
+#   datatype: float32
+#   format: '{:.1f}'
+#   description: Pixel x position at Ks-band
+#   meta: !!omap
+#   - {precision: F1}
+# - name: kypos
+#   unit: pix
+#   datatype: float32
+#   format: '{:.1f}'
+#   description: Pixel y position at Ks-band
+#   meta: !!omap
+#   - {precision: F1}
+# - name: ra_usno
+#   unit: deg
+#   datatype: float64
+#   format: '{:.6f}'
+#   description: Right Ascension of nearest match in USNO-A2.0
+#   meta: !!omap
+#   - {precision: F6}
+# - name: dec_usno
+#   unit: deg
+#   datatype: float64
+#   format: '{:.6f}'
+#   description: Declination of nearest match in USNO-A2.0
+#   meta: !!omap
+#   - {precision: F6}
+# - name: ep_usno
+#   unit: yr
+#   datatype: float64
+#   format: '{:.3f}'
+#   description: Epoch of nearest match in USNO-A2.0
+#   meta: !!omap
+#   - {precision: F3}
+# - {name: d_usno, unit: mas, datatype: int64, description: Distance to nearest match in USNO-A2.0}
+# - name: obsjd
+#   unit: d
+#   datatype: float64
+#   format: '{:.6f}'
+#   description: Julian date of DENIS observation
+#   meta: !!omap
+#   - {precision: F6}
+# - name: iflg
+#   datatype: string
+#   description: Image and source quality flag for I-band
+#   meta: !!omap
+#   - {_votable_string_dtype: char}
+#   - {_votable_arraysize: '*'}
+#   subtype: json
+# - name: jflg
+#   datatype: string
+#   description: Image and source quality flag for J-band
+#   meta: !!omap
+#   - {_votable_string_dtype: char}
+#   - {_votable_arraysize: '*'}
+#   subtype: json
+# - name: kflg
+#   datatype: string
+#   description: Image and source quality flag for Ks-band
+#   meta: !!omap
+#   - {_votable_string_dtype: char}
+#   - {_votable_arraysize: '*'}
+#   subtype: json
+# - {name: mult, datatype: int32, description: Multiplicity flag}
+# - name: x
+#   datatype: float64
+#   format: '{:.16f}'
+#   description: Unit sphere x value
+#   meta: !!omap
+#   - {ucd: pos.cartesian.x}
+#   - {precision: F16}
+# - name: y
+#   datatype: float64
+#   format: '{:.16f}'
+#   description: Unit sphere y value
+#   meta: !!omap
+#   - {ucd: pos.cartesian.y}
+#   - {precision: F16}
+# - name: z
+#   datatype: float64
+#   format: '{:.16f}'
+#   description: Unit sphere z value
+#   meta: !!omap
+#   - {ucd: pos.cartesian.z}
+#   - {precision: F16}
+# - name: spt_ind
+#   datatype: int64
+#   description: Spatial index key
+#   meta: !!omap
+#   - {ucd: pos.HTM}
+# - name: htm20
+#   datatype: int64
+#   description: HTM 20 spatial (x,y,z) index key
+#   meta: !!omap
+#   - {ucd: pos.HTM}
+# - name: cntr
+#   datatype: int64
+#   description: Entry counter (key) number, unique within table
+#   meta: !!omap
+#   - {ucd: meta.record;meta.main}
+# schema: astropy-2.0
+denisid image strip ra dec ipsf e_ipsf jpsf e_jpsf kpsf e_kpsf iap55 e_iap55 jap55 e_jap55 kap55 e_kap55 iap45 e_iap45 jap45 e_jap45 kap45 e_kap45 iap35 e_iap35 jap35 e_jap35 kap35 e_kap35 iap35c e_iap35c jap35c e_jap35c kap35c e_kap35c iap25c e_iap25c jap25c e_jap25c kap25c e_kap25c iap15c e_iap15c jap15c e_jap15c kap15c e_kap15c rmag bmag iqual jqual kqual icorr jcorr kcorr imcor jmcor kmcor ixpos iypos jxpos jypos kxpos kypos ra_usno dec_usno ep_usno d_usno obsjd iflg jflg kflg mult x y z spt_ind htm20 cntr
+"""J070838.8-041905""" 769727 5295 107.161691 -4.318067 11.28 0.04 10.524 0.05 9.911 0.07 11.234 0.02 10.458 0.04 9.729 0.04 11.247 0.02 10.477 0.05 9.77 0.04 11.273 0.03 10.517 0.05 9.858 0.04 11.234 0.02 10.485 0.05 9.806 0.04 11.255 0.03 10.523 0.07 9.907 0.07 11.258 0.04 10.513 0.1 9.938 0.09 "" "" 100 100 100 99 99 99 0.99 0.99 0.99 408.0 328.8 416.4 305.9 402.5 304.5 "" "" "" "" 2450486.601285 """0000""" """0000""" """0000""" 0 -0.2942316959885281 0.9527636897532877 -0.0752931641214207 110020231 4801419291257758720 332278123

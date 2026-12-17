@@ -1,0 +1,22 @@
+{
+ "period_d": 3.5591111885790903,
+ "period_err_d": 4.376849853424985e-06,
+ "T0_btjd": 1494.9948695532023,
+ "n_primary": 18,
+ "n_secondary": 19,
+ "secondary_phase_by_sector": {
+  "7": 0.6909,
+  "33": 0.686,
+  "87": 0.67
+ },
+ "primary_depth_by_sector": {
+  "7": 0.075,
+  "33": 0.101,
+  "87": 0.148
+ },
+ "secondary_depth_by_sector": {
+  "7": 0.049,
+  "33": 0.069,
+  "87": 0.11
+ }
+}

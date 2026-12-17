@@ -1,0 +1,336 @@
+# %ECSV 1.0
+# ---
+# datatype:
+# - {name: cntr_mf, datatype: int64, description: Reference source cntr from Multiframe source_id_mf}
+# - name: source_id_mf
+#   datatype: string
+#   description: Source id from Multiframe (coadd id and source number)
+#   meta: !!omap
+#   - {ucd: meta.code.qual}
+#   - {_votable_string_dtype: char}
+#   - {_votable_arraysize: '*'}
+#   subtype: json
+# - name: ra
+#   unit: deg
+#   datatype: float64
+#   format: '{:.7f}'
+#   description: right ascension (J2000)
+#   meta: !!omap
+#   - {ucd: pos.eq.ra;meta.main}
+#   - {precision: F7}
+# - name: dec
+#   unit: deg
+#   datatype: float64
+#   format: '{:.7f}'
+#   description: declination (J2000)
+#   meta: !!omap
+#   - {ucd: pos.eq.dec;meta.main}
+#   - {precision: F7}
+# - {name: nb, datatype: int32, description: number of PSF components used in profile fit for source}
+# - {name: na, datatype: int32, description: active deblend flag (=1 if actively deblended)}
+# - name: cc_flags
+#   datatype: string
+#   description: contamination and confusion flags affecting the source in each band
+#   meta: !!omap
+#   - {ucd: meta.id;meta.main}
+#   - {_votable_string_dtype: char}
+#   - {_votable_arraysize: '*'}
+#   subtype: json
+# - {name: cat, datatype: int32, description: flag indicating whether source will be in catalog  1= in ALLWISE Catalog}
+# - name: cntr
+#   datatype: int64
+#   description: unique identification number for this source (key)
+#   meta: !!omap
+#   - {ucd: meta.record;meta.main}
+# - name: frame_id
+#   datatype: string
+#   description: frameset identifier
+#   meta: !!omap
+#   - {ucd: meta.id}
+#   - {_votable_string_dtype: char}
+#   - {_votable_arraysize: '*'}
+#   subtype: json
+# - name: mjd
+#   unit: d
+#   datatype: float64
+#   format: '{:.8f}'
+#   description: modified Julian date of the mid-point of the observation of the frame
+#   meta: !!omap
+#   - {ucd: time;obs.exposure}
+#   - {precision: F8}
+# - name: w1mpro_ep
+#   unit: mag
+#   datatype: float32
+#   format: '{:.3f}'
+#   description: Single-exposure profile-fit  magnitude, band 1
+#   meta: !!omap
+#   - {ucd: phot.mag;em.IR.3-4um}
+#   - {precision: F3}
+# - name: w1sigmpro_ep
+#   unit: mag
+#   datatype: float32
+#   format: '{:.3f}'
+#   description: Single-exposure profile-fit photometric measurement uncertainty, band 1
+#   meta: !!omap
+#   - {ucd: stat.error;phot.mag;em.IR.3-4um}
+#   - {precision: F3}
+# - name: w1rchi2_ep
+#   datatype: float32
+#   format: '{:.3g}'
+#   description: Reduced chi^2 of single-exposure profile-fit, band 1
+#   meta: !!omap
+#   - {precision: E3}
+# - name: w2mpro_ep
+#   unit: mag
+#   datatype: float32
+#   format: '{:.3f}'
+#   description: Single-exposure profile-fit  magnitude, band 2
+#   meta: !!omap
+#   - {ucd: phot.mag;em.IR.4-8um}
+#   - {precision: F3}
+# - name: w2sigmpro_ep
+#   unit: mag
+#   datatype: float32
+#   format: '{:.3f}'
+#   description: Single-exposure profile-fit photometric measurement uncertainty, band 2
+#   meta: !!omap
+#   - {ucd: stat.error;phot.mag;em.IR.4-8um}
+#   - {precision: F3}
+# - name: w2rchi2_ep
+#   datatype: float32
+#   format: '{:.3g}'
+#   description: Reduced chi^2 of single-exposure profile-fit, band 2
+#   meta: !!omap
+#   - {precision: E3}
+# - name: w3mpro_ep
+#   unit: mag
+#   datatype: float32
+#   format: '{:.3f}'
+#   description: Single-exposure profile-fit  magnitude, band 3
+#   meta: !!omap
+#   - {ucd: phot.mag;em.IR.8-15um}
+#   - {precision: F3}
+# - name: w3sigmpro_ep
+#   unit: mag
+#   datatype: float32
+#   format: '{:.3f}'
+#   description: Single-exposure profile-fit photometric measurement uncertainty, band 3
+#   meta: !!omap
+#   - {ucd: stat.error;phot.mag;em.IR.8-15um}
+#   - {precision: F3}
+# - name: w3rchi2_ep
+#   datatype: float32
+#   format: '{:.3g}'
+#   description: Reduced chi^2 of single-exposure profile-fit, band 3
+#   meta: !!omap
+#   - {precision: E3}
+# - name: w4mpro_ep
+#   unit: mag
+#   datatype: float32
+#   format: '{:.3f}'
+#   description: Single-exposure profile-fit  magnitude, band 4
+#   meta: !!omap
+#   - {ucd: phot.mag;em.IR.15-30um}
+#   - {precision: F3}
+# - name: w4sigmpro_ep
+#   unit: mag
+#   datatype: float32
+#   format: '{:.3f}'
+#   description: Single-exposure profile-fit photometric measurement uncertainty, band 4
+#   meta: !!omap
+#   - {ucd: stat.error;phot.mag;em.IR.15-30um}
+#   - {precision: F3}
+# - name: w4rchi2_ep
+#   datatype: float32
+#   format: '{:.3g}'
+#   description: Reduced chi^2 of single-exposure profile-fit, band 4
+#   meta: !!omap
+#   - {precision: E3}
+# - name: w1flux_ep
+#   unit: count
+#   datatype: float32
+#   format: '{:.4g}'
+#   description: Single-exposure profile-fit photometry raw flux, band 1
+#   meta: !!omap
+#   - {precision: E4}
+# - name: w1sigflux_ep
+#   unit: count
+#   datatype: float32
+#   format: '{:.4g}'
+#   description: Single-exposure profile-fit photometry raw flux uncertainty, band 1
+#   meta: !!omap
+#   - {precision: E4}
+# - name: w2flux_ep
+#   unit: count
+#   datatype: float32
+#   format: '{:.4g}'
+#   description: Single-exposure profile-fit photometry raw flux, band 2
+#   meta: !!omap
+#   - {precision: E4}
+# - name: w2sigflux_ep
+#   unit: count
+#   datatype: float32
+#   format: '{:.4g}'
+#   description: Single-exposure profile-fit photometry raw flux uncertainty, band 2
+#   meta: !!omap
+#   - {precision: E4}
+# - name: w3flux_ep
+#   unit: count
+#   datatype: float32
+#   format: '{:.4g}'
+#   description: Single-exposure profile-fit photometry raw flux, band 3
+#   meta: !!omap
+#   - {precision: E4}
+# - name: w3sigflux_ep
+#   unit: count
+#   datatype: float32
+#   format: '{:.4g}'
+#   description: Single-exposure profile-fit photometry raw flux uncertainty, band 3
+#   meta: !!omap
+#   - {precision: E4}
+# - name: w4flux_ep
+#   unit: count
+#   datatype: float32
+#   format: '{:.4g}'
+#   description: Single-exposure profile-fit photometry raw flux, band 4
+#   meta: !!omap
+#   - {precision: E4}
+# - name: w4sigflux_ep
+#   unit: count
+#   datatype: float32
+#   format: '{:.4g}'
+#   description: Single-exposure profile-fit photometry raw flux uncertainty, band 4
+#   meta: !!omap
+#   - {precision: E4}
+# - name: w1x_ep
+#   unit: pix
+#   datatype: float64
+#   format: '{:.3f}'
+#   description: The x-pixel coordinate of this source on the W1 Single-Exposure Image
+#   meta: !!omap
+#   - {precision: F3}
+# - name: w1y_ep
+#   unit: pix
+#   datatype: float64
+#   format: '{:.3f}'
+#   description: The y-pixel coordinate of this source on the W1 Single-Exposure Image
+#   meta: !!omap
+#   - {precision: F3}
+# - name: w2x_ep
+#   unit: pix
+#   datatype: float64
+#   format: '{:.3f}'
+#   description: The x-pixel coordinate of this source on the W2 Single-Exposure Image
+#   meta: !!omap
+#   - {precision: F3}
+# - name: w2y_ep
+#   unit: pix
+#   datatype: float64
+#   format: '{:.3f}'
+#   description: The y-pixel coordinate of this source on the W2 Single-Exposure Image
+#   meta: !!omap
+#   - {precision: F3}
+# - name: w3x_ep
+#   unit: pix
+#   datatype: float64
+#   format: '{:.3f}'
+#   description: The x-pixel coordinate of this source on the W3 Single-Exposure Image
+#   meta: !!omap
+#   - {precision: F3}
+# - name: w3y_ep
+#   unit: pix
+#   datatype: float64
+#   format: '{:.3f}'
+#   description: The y-pixel coordinate of this source on the W3 Single-Exposure Image
+#   meta: !!omap
+#   - {precision: F3}
+# - name: w4x_ep
+#   unit: pix
+#   datatype: float64
+#   format: '{:.3f}'
+#   description: The x-pixel coordinate of this source on the W4 Single-Exposure Image
+#   meta: !!omap
+#   - {precision: F3}
+# - name: w4y_ep
+#   unit: pix
+#   datatype: float64
+#   format: '{:.3f}'
+#   description: The y-pixel coordinate of this source on the W4 Single-Exposure Image
+#   meta: !!omap
+#   - {precision: F3}
+# - name: qi_fact
+#   datatype: float32
+#   format: '{:.1f}'
+#   description: Frame image quality score
+#   meta: !!omap
+#   - {precision: F1}
+# - {name: saa_sep, unit: deg, datatype: int32, description: SAA separation. Distance from frame center to SAA boundary}
+# - name: moon_masked
+#   datatype: string
+#   description: flag (0/1) indicating whether frame is within the moon-mask area in each band
+#   meta: !!omap
+#   - {_votable_string_dtype: char}
+#   - {_votable_arraysize: '*'}
+#   subtype: json
+# - {name: load_id, datatype: int64, description: unique load ID number}
+# - name: x
+#   datatype: float64
+#   format: '{:.16f}'
+#   description: unit sphere (x,y,z) position x value
+#   meta: !!omap
+#   - {ucd: pos.cartesian.x}
+#   - {precision: F16}
+# - name: y
+#   datatype: float64
+#   format: '{:.16f}'
+#   description: unit sphere (x,y,z) position y value
+#   meta: !!omap
+#   - {ucd: pos.cartesian.y}
+#   - {precision: F16}
+# - name: z
+#   datatype: float64
+#   format: '{:.16f}'
+#   description: unit sphere (x,y,z) position z value
+#   meta: !!omap
+#   - {ucd: pos.cartesian.z}
+#   - {precision: F16}
+# - name: spt_ind
+#   datatype: int64
+#   description: spatial (x,y,z) index key
+#   meta: !!omap
+#   - {ucd: pos.HTM}
+# - name: htm20
+#   datatype: int64
+#   description: spatial (x,y,z) index key
+#   meta: !!omap
+#   - {ucd: pos.HTM}
+# schema: astropy-2.0
+cntr_mf source_id_mf ra dec nb na cc_flags cat cntr frame_id mjd w1mpro_ep w1sigmpro_ep w1rchi2_ep w2mpro_ep w2sigmpro_ep w2rchi2_ep w3mpro_ep w3sigmpro_ep w3rchi2_ep w4mpro_ep w4sigmpro_ep w4rchi2_ep w1flux_ep w1sigflux_ep w2flux_ep w2sigflux_ep w3flux_ep w3sigflux_ep w4flux_ep w4sigflux_ep w1x_ep w1y_ep w2x_ep w2y_ep w3x_ep w3y_ep w4x_ep w4y_ep qi_fact saa_sep moon_masked load_id x y z spt_ind htm20
+1078004601351041265 """1078m046_ac51-041265""" 107.1611606 -4.3181579 1 0 """0hhh""" 1 1078004610412650025 """09148a168""" 55482.124293 8.118 0.019 121.7 7.152 0.018 90.94 "" "" "" "" "" "" 89702.0 1606.5 86907.0 1422.3 "" "" "" "" 428.932 999.509 431.39 999.176 "" "" "" "" 0.5 26 """0000""" 1026 -0.294222840780583 0.952766299345959 -0.07529474612223 110020231 9932984586389
+1078004601351041265 """1078m046_ac51-041265""" 107.1611606 -4.3181579 1 0 """0hhh""" 1 1078004610412650004 """03346a110""" 55290.2555104 8.437 0.025 122.4 7.239 0.019 90.58 0.952 0.021 93.74 -1.814 0.018 121.2 66864.0 1529.5 80225.0 1403.3 6.5946e+06 125890.0 842220.0 14092.0 428.07 135.247 426.842 134.893 424.54 136.286 213.787 69.855 1.0 102 """0000""" 1026 -0.294222840780583 0.952766299345959 -0.07529474612223 110020231 9932984586389
+1078004601351041265 """1078m046_ac51-041265""" 107.1611606 -4.3181579 1 0 """0hhh""" 1 1078004610412650015 """09125b192""" 55481.3966847 8.378 0.03 120.7 7.227 0.018 90.5 "" "" "" "" "" "" 70613.0 1973.1 81144.0 1333.0 "" "" "" "" 24.875 36.966 25.374 38.422 "" "" "" "" 1.0 5 """0000""" 1026 -0.294222840780583 0.952766299345959 -0.07529474612223 110020231 9932984586389
+1078004601351041265 """1078m046_ac51-041265""" 107.1611606 -4.3181579 1 0 """0hhh""" 1 1078004610412650005 """03349a087""" 55290.3217261 8.269 0.017 119.1 6.995 0.018 98.32 0.704 0.009 83.37 "" "" "" 78075.0 1212.9 100440.0 1692.8 8.2906e+06 68839.0 "" "" 856.694 560.993 854.631 558.771 857.171 556.051 427.858 280.288 1.0 118 """0000""" 1026 -0.294222840780583 0.952766299345959 -0.07529474612223 110020231 9932984586389
+1078004601351041265 """1078m046_ac51-041265""" 107.1611606 -4.3181579 1 0 """0hhh""" 1 1078004610412650027 """09156a168""" 55482.3887736 8.278 0.017 119.1 7.269 0.018 90.93 "" "" "" "" "" "" 77427.0 1199.5 78043.0 1284.1 "" "" "" "" 759.977 609.765 758.757 607.973 "" "" "" "" 1.0 3 """0000""" 1026 -0.294222840780583 0.952766299345959 -0.07529474612223 110020231 9932984586389
+1078004601351041265 """1078m046_ac51-041265""" 107.1611606 -4.3181579 1 0 """0hhh""" 1 1078004610412650006 """03350a110""" 55290.3878144 8.054 0.021 125.0 7.143 0.017 91.12 0.703 0.009 83.37 -1.607 0.019 141.5 95147.0 1828.5 87635.0 1335.1 8.2915e+06 71754.0 696510.0 12003.0 267.535 58.398 266.887 58.749 263.289 61.252 133.643 31.897 1.0 97 """0000""" 1026 -0.294222840780583 0.952766299345959 -0.07529474612223 110020231 9932984586389
+1078004601351041265 """1078m046_ac51-041265""" 107.1611606 -4.3181579 1 0 """0hhh""" 1 1078004610412650028 """09160a168""" 55482.5210776 8.141 0.021 120.9 7.329 0.026 92.27 "" "" "" "" "" "" 87839.0 1666.4 73827.0 1801.5 "" "" "" "" 929.553 858.172 928.51 855.717 "" "" "" "" 1.0 29 """0000""" 1026 -0.294222840780583 0.952766299345959 -0.07529474612223 110020231 9932984586389
+1078004601351041265 """1078m046_ac51-041265""" 107.1611606 -4.3181579 1 0 """0hhh""" 1 1078004610412650007 """03350a111""" 55290.3879418 8.332 0.024 119.7 7.344 0.023 92.7 0.647 0.006 83.21 -2.407 0.008 146.0 73646.0 1639.3 72845.0 1550.0 8.7317e+06 51007.0 1.4545e+06 10421.0 264.777 972.181 268.044 972.507 269.258 970.658 132.106 483.793 1.0 98 """0000""" 1026 -0.294222840780583 0.952766299345959 -0.07529474612223 110020231 9932984586389
+1078004601351041265 """1078m046_ac51-041265""" 107.1611606 -4.3181579 1 0 """0hhh""" 1 1078004610412650016 """09125b193""" 55481.3968121 8.151 0.016 120.6 7.085 0.018 92.92 "" "" "" "" "" "" 87032.0 1305.7 92504.0 1537.3 "" "" "" "" 21.948 950.023 26.533 951.368 "" "" "" "" 1.0 4 """0000""" 1026 -0.294222840780583 0.952766299345959 -0.07529474612223 110020231 9932984586389
+1078004601351041265 """1078m046_ac51-041265""" 107.1611606 -4.3181579 1 0 """0hhh""" 1 1078004610412650008 """03353a042""" 55290.4540302 8.276 0.018 119.1 7.251 0.017 90.7 0.438 0.009 94.03 -2.3 0.008 125.0 77548.0 1289.9 79345.0 1273.2 1.0587e+07 87737.0 1.3177e+06 10105.0 696.482 462.31 694.985 460.781 696.023 459.296 347.806 231.52 1.0 76 """0000""" 1026 -0.294222840780583 0.952766299345959 -0.07529474612223 110020231 9932984586389
+1078004601351041265 """1078m046_ac51-041265""" 107.1611606 -4.3181579 1 0 """0hhh""" 1 1078004610412650017 """09129b192""" 55481.5289887 8.309 0.018 119.4 7.278 0.023 91.08 "" "" "" "" "" "" 75227.0 1268.7 77426.0 1651.1 "" "" "" "" 190.846 282.708 191.589 283.424 "" "" "" "" 1.0 31 """0000""" 1026 -0.294222840780583 0.952766299345959 -0.07529474612223 110020231 9932984586389
+1078004601351041265 """1078m046_ac51-041265""" 107.1611606 -4.3181579 1 0 """0hhh""" 1 1078004610412650009 """03354b111""" 55290.5202459 8.22 0.022 119.3 7.181 0.017 90.58 0.735 0.006 83.88 "" "" "" 81652.0 1688.9 84611.0 1292.5 8.0569e+06 47524.0 "" "" 98.734 856.745 102.482 857.771 102.044 857.18 49.148 426.69 1.0 56 """0000""" 1026 -0.294222840780583 0.952766299345959 -0.07529474612223 110020231 9932984586389
+1078004601351041265 """1078m046_ac51-041265""" 107.1611606 -4.3181579 1 0 """0hhh""" 1 1078004610412650018 """09133b193""" 55481.6612926 8.349 0.019 120.0 7.175 0.016 90.64 "" "" "" "" "" "" 72528.0 1290.2 85124.0 1226.0 "" "" "" "" 355.651 528.148 356.489 528.11 "" "" "" "" 0.5 73 """0000""" 1026 -0.294222840780583 0.952766299345959 -0.07529474612223 110020231 9932984586389
+1078004601351041265 """1078m046_ac51-041265""" 107.1611606 -4.3181579 1 0 """0hhh""" 1 1078004610412650010 """03357a086""" 55290.5863342 8.236 0.021 119.1 7.156 0.016 90.88 0.415 0.013 96.67 -2.193 0.015 113.7 80475.0 1532.2 86610.0 1277.5 1.0818e+07 127430.0 1.194e+06 16313.0 529.753 345.224 528.788 344.429 528.203 344.29 264.532 173.661 1.0 36 """0000""" 1026 -0.294222840780583 0.952766299345959 -0.07529474612223 110020231 9932984586389
+1078004601351041265 """1078m046_ac51-041265""" 107.1611606 -4.3181579 1 0 """0hhh""" 1 1078004610412650019 """09137b193""" 55481.7935967 8.236 0.02 119.1 7.182 0.015 90.57 "" "" "" "" "" "" 80450.0 1483.3 84538.0 1186.8 "" "" "" "" 517.994 803.489 519.079 802.747 "" "" "" "" 1.0 114 """0000""" 1026 -0.294222840780583 0.952766299345959 -0.07529474612223 110020231 9932984586389
+1078004601351041265 """1078m046_ac51-041265""" 107.1611606 -4.3181579 1 0 """0hhh""" 1 1078004610412650011 """03361a086""" 55290.7186382 8.318 0.021 119.5 7.331 0.02 92.32 0.652 0.005 83.18 -2.548 0.07 193.3 74587.0 1474.0 73713.0 1373.4 8.6906e+06 43656.0 1.6573e+06 106610.0 366.459 253.456 366.088 253.386 364.061 254.433 182.994 128.321 1.0 17 """0000""" 1026 -0.294222840780583 0.952766299345959 -0.07529474612223 110020231 9932984586389
+1078004601351041265 """1078m046_ac51-041265""" 107.1611606 -4.3181579 1 0 """0hhh""" 1 1078004610412650020 """09140a168""" 55481.859685 8.273 0.016 119.1 7.283 0.017 91.17 "" "" "" "" "" "" 77757.0 1151.2 77071.0 1193.2 "" "" "" "" 93.733 480.996 95.895 482.129 "" "" "" "" 1.0 105 """0000""" 1026 -0.294222840780583 0.952766299345959 -0.07529474612223 110020231 9932984586389
+1078004601351041265 """1078m046_ac51-041265""" 107.1611606 -4.3181579 1 0 """0hhh""" 1 1078004610412650012 """03365a086""" 55290.8509423 8.241 0.018 119.1 7.181 0.016 90.58 0.637 0.008 83.3 -2.004 0.017 110.5 80104.0 1323.4 84675.0 1243.7 8.811e+06 64759.0 1.0035e+06 16128.0 202.421 173.739 202.647 174.407 199.287 176.574 101.105 88.941 1.0 3 """0000""" 1026 -0.294222840780583 0.952766299345959 -0.07529474612223 110020231 9932984586389
+1078004601351041265 """1078m046_ac51-041265""" 107.1611606 -4.3181579 1 0 """0hhh""" 1 1078004610412650021 """09141b192""" 55481.9257734 8.272 0.023 119.1 7.299 0.018 91.49 "" "" "" "" "" "" 77836.0 1636.7 75959.0 1230.7 "" "" "" "" 695.645 163.567 692.907 162.036 "" "" "" "" 1.0 84 """0000""" 1026 -0.294222840780583 0.952766299345959 -0.07529474612223 110020231 9932984586389
+1078004601351041265 """1078m046_ac51-041265""" 107.1611606 -4.3181579 1 0 """0hhh""" 1 1078004610412650013 """03369a086""" 55290.9832463 7.882 0.018 143.1 7.268 0.019 90.92 0.849 0.006 87.87 -1.876 0.03 116.6 111490.0 1873.8 78115.0 1338.8 7.2539e+06 37949.0 892040.0 24420.0 36.785 63.37 37.403 64.785 32.639 68.273 18.469 34.428 1.0 20 """0000""" 1026 -0.294222840780583 0.952766299345959 -0.07529474612223 110020231 9932984586389
+1078004601351041265 """1078m046_ac51-041265""" 107.1611606 -4.3181579 1 0 """0hhh""" 1 1078004610412650022 """09144a168""" 55481.991989 8.344 0.02 119.9 7.202 0.02 90.47 "" "" "" "" "" "" 72847.0 1374.8 83057.0 1525.1 "" "" "" "" 261.816 743.865 264.135 744.201 "" "" "" "" 1.0 63 """0000""" 1026 -0.294222840780583 0.952766299345959 -0.07529474612223 110020231 9932984586389
+1078004601351041265 """1078m046_ac51-041265""" 107.1611606 -4.3181579 1 0 """0hhh""" 1 1078004610412650014 """03369a087""" 55290.9833737 8.204 0.016 119.4 7.053 0.017 94.42 0.566 0.007 85.01 "" "" "" 82873.0 1239.8 95206.0 1507.8 9.4084e+06 61540.0 "" "" 34.819 977.257 39.447 978.543 39.17 977.8 17.151 486.328 1.0 21 """0000""" 1026 -0.294222840780583 0.952766299345959 -0.07529474612223 110020231 9932984586389
+1078004601351041265 """1078m046_ac51-041265""" 107.1611606 -4.3181579 1 0 """0hhh""" 1 1078004610412650023 """09145b192""" 55482.0580774 8.294 0.02 119.3 7.222 0.016 90.49 "" "" "" "" "" "" 76270.0 1409.6 81494.0 1199.2 "" "" "" "" 863.262 415.262 860.532 413.014 "" "" "" "" 1.0 43 """0000""" 1026 -0.294222840780583 0.952766299345959 -0.07529474612223 110020231 9932984586389
+1078004601351041265 """1078m046_ac51-041265""" 107.1611606 -4.3181579 1 0 """0hhh""" 1 1078004610412650026 """09152a168""" 55482.2564696 8.165 0.017 120.2 7.315 0.022 91.87 "" "" "" "" "" "" 85866.0 1354.8 74836.0 1515.6 "" "" "" "" 596.694 342.088 595.305 341.002 "" "" "" "" 0.5 10 """0000""" 1026 -0.294222840780583 0.952766299345959 -0.07529474612223 110020231 9932984586389
+1078004601351041265 """1078m046_ac51-041265""" 107.1611606 -4.3181579 1 0 """0hhh""" 1 1078004610412650024 """09148a167""" 55482.1241656 8.366 0.02 120.4 7.191 0.013 90.51 "" "" "" "" "" "" 71406.0 1344.1 83860.0 1015.5 "" "" "" "" 432.421 86.75 430.935 86.375 "" "" "" "" 1.0 27 """0000""" 1026 -0.294222840780583 0.952766299345959 -0.07529474612223 110020231 9932984586389
+1078004601351041265 """1078m046_ac51-041265""" 107.1611606 -4.3181579 1 0 """0hhh""" 1 1078004610412650001 """03334a110""" 55289.8585982 8.324 0.018 119.6 7.249 0.014 90.68 0.75 0.008 84.23 -2.081 0.021 109.7 74172.0 1202.7 79474.0 1026.8 7.9448e+06 54931.0 1.0771e+06 20511.0 918.347 446.558 915.386 444.065 917.655 441.627 458.635 223.673 1.0 3 """0000""" 1026 -0.294222840780583 0.952766299345959 -0.07529474612223 110020231 9932984586389
+1078004601351041265 """1078m046_ac51-041265""" 107.1611606 -4.3181579 1 0 """0hhh""" 1 1078004610412650002 """03338a110""" 55289.9909023 8.285 0.023 119.2 7.016 0.018 96.78 0.481 0.005 90.06 -1.808 0.015 121.7 76946.0 1616.4 98577.0 1674.2 1.0179e+07 44015.0 837830.0 11397.0 753.98 340.704 751.612 338.921 752.328 337.783 376.529 171.362 1.0 22 """0000""" 1026 -0.294222840780583 0.952766299345959 -0.07529474612223 110020231 9932984586389
+1078004601351041265 """1078m046_ac51-041265""" 107.1611606 -4.3181579 1 0 """0hhh""" 1 1078004610412650003 """03343a061""" 55290.1232064 8.284 0.017 119.2 7.222 0.021 90.49 "" "" "" "" "" "" 76952.0 1221.3 81503.0 1548.2 "" "" "" "" 593.072 235.47 591.271 234.392 "" "" "" "" 1.0 60 """0000""" 1026 -0.294222840780583 0.952766299345959 -0.07529474612223 110020231 9932984586389

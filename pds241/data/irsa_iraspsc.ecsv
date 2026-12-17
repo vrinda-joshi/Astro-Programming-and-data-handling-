@@ -1,0 +1,335 @@
+# %ECSV 1.0
+# ---
+# datatype:
+# - name: pscname
+#   datatype: string
+#   description: IRAS source name
+#   meta: !!omap
+#   - {ucd: meta.id;meta.main}
+#   - {_votable_string_dtype: char}
+#   - {_votable_arraysize: '*'}
+#   subtype: json
+# - {name: rah, unit: h, datatype: int32, description: 'Hours RA, equinox 1950.0, epoch 1983.5'}
+# - {name: ram, unit: min, datatype: int32, description: 'Minutes RA, equinox 1950.0, epoch 1983.5'}
+# - name: ras
+#   unit: s
+#   datatype: float32
+#   format: '{:.1f}'
+#   description: Seconds RA, equinox 1950.0, epoch 1983.5
+#   meta: !!omap
+#   - {precision: F1}
+# - name: decsign
+#   datatype: string
+#   description: Sign Dec, equinox 1950.0, epoch 1983.5
+#   meta: !!omap
+#   - {_votable_string_dtype: char}
+#   - {_votable_arraysize: '*'}
+#   subtype: json
+# - {name: decd, unit: deg, datatype: int32, description: 'Degrees Dec, equinox 1950.0, epoch 1983.5'}
+# - {name: decm, unit: arcmin, datatype: int32, description: 'Minutes Dec, equinox 1950.0, epoch 1983.5'}
+# - {name: decs, unit: arcsec, datatype: int32, description: 'Seconds Dec, equinox 1950.0, epoch 1983.5'}
+# - name: semimajor
+#   unit: arcsec
+#   datatype: int32
+#   description: 95% confidence error ellipse semimajor axis
+#   meta: !!omap
+#   - {ucd: phys.angSize.smajAxis}
+# - name: semiminor
+#   unit: arcsec
+#   datatype: int32
+#   description: 95% confidence error ellipse semiminor axis
+#   meta: !!omap
+#   - {ucd: phys.angSize.sminAxis}
+# - name: posang
+#   unit: deg
+#   datatype: int32
+#   description: Uncertainty ellipse position angle
+#   meta: !!omap
+#   - {ucd: pos.posAng;pos.errorEllipse}
+# - {name: nhcon, datatype: int32, description: Number of times observed}
+# - name: fnu_12
+#   unit: Jy
+#   datatype: float32
+#   format: '{:.3g}'
+#   description: Average non-color corrected flux density, 12um
+#   meta: !!omap
+#   - {ucd: phot.flux.density;em.IR.8-15um}
+#   - {precision: E3}
+# - name: fnu_25
+#   unit: Jy
+#   datatype: float32
+#   format: '{:.3g}'
+#   description: Average non-color corrected flux density, 25um
+#   meta: !!omap
+#   - {ucd: phot.flux.density;em.IR.15-30um}
+#   - {precision: E3}
+# - name: fnu_60
+#   unit: Jy
+#   datatype: float32
+#   format: '{:.3g}'
+#   description: Average non-color corrected flux density, 60um
+#   meta: !!omap
+#   - {ucd: phot.flux.density;em.IR}
+#   - {precision: E3}
+# - name: fnu_100
+#   unit: Jy
+#   datatype: float32
+#   format: '{:.3g}'
+#   description: Average non-color corrected flux density, 100u
+#   meta: !!omap
+#   - {ucd: phot.flux.density;em.IR}
+#   - {precision: E3}
+# - {name: fqual_12, datatype: int32, description: 'Flux density quality, 12um'}
+# - {name: fqual_25, datatype: int32, description: 'Flux density quality, 25um'}
+# - {name: fqual_60, datatype: int32, description: 'Flux density quality, 60um'}
+# - {name: fqual_100, datatype: int32, description: 'Flux density quality, 100um'}
+# - {name: nlrs, datatype: int32, description: Number of significant LRS spectra}
+# - name: lrschar
+#   datatype: string
+#   description: Characterization of averaged LRS spectrum
+#   meta: !!omap
+#   - {_votable_string_dtype: char}
+#   - {_votable_arraysize: '*'}
+#   subtype: json
+# - {name: relunc_12, datatype: int32, description: 'Percent relative flux den. uncertainty, 12um'}
+# - {name: relunc_25, datatype: int32, description: 'Percent relative flux den. uncertainty, 25um'}
+# - {name: relunc_60, datatype: int32, description: 'Percent relative flux den. uncertainty, 60um'}
+# - {name: relunc_100, datatype: int32, description: 'Percent relative flux den. uncertainty, 100um'}
+# - {name: tsnr_12, datatype: int64, description: '10x minimum signal-to-noise ratio, 12um'}
+# - {name: tsnr_25, datatype: int64, description: '10x minimum signal-to-noise ratio, 25um'}
+# - {name: tsnr_60, datatype: int64, description: '10x minimum signal-to-noise ratio, 60um'}
+# - {name: tsnr_100, datatype: int64, description: '10x minimum signal-to-noise ratio, 100um'}
+# - name: cc_12
+#   datatype: string
+#   description: Point source correlation coefficient, 12um
+#   meta: !!omap
+#   - {_votable_string_dtype: char}
+#   - {_votable_arraysize: '*'}
+#   subtype: json
+# - name: cc_25
+#   datatype: string
+#   description: Point source correlation coefficient, 25um
+#   meta: !!omap
+#   - {_votable_string_dtype: char}
+#   - {_votable_arraysize: '*'}
+#   subtype: json
+# - name: cc_60
+#   datatype: string
+#   description: Point source correlation coefficient, 60um
+#   meta: !!omap
+#   - {_votable_string_dtype: char}
+#   - {_votable_arraysize: '*'}
+#   subtype: json
+# - name: cc_100
+#   datatype: string
+#   description: Point source correlation coefficient, 100um
+#   meta: !!omap
+#   - {_votable_string_dtype: char}
+#   - {_votable_arraysize: '*'}
+#   subtype: json
+# - name: var
+#   datatype: int32
+#   description: Percent likelihood of variability
+#   meta: !!omap
+#   - {ucd: star.probability;src.var}
+# - name: disc
+#   datatype: string
+#   description: Discrepant fluxes flag, 1 per band, hex encode
+#   meta: !!omap
+#   - {_votable_string_dtype: char}
+#   - {_votable_arraysize: '*'}
+#   subtype: json
+# - name: confuse
+#   datatype: string
+#   description: Confusion flags, 1 per band, hex encoded
+#   meta: !!omap
+#   - {_votable_string_dtype: char}
+#   - {_votable_arraysize: '*'}
+#   subtype: json
+# - {name: pnearh, datatype: int32, description: Number of nearby hours-confirmed point sources}
+# - {name: pnearw, datatype: int32, description: Number of nearby weeks-confirmed point sources}
+# - {name: ses1_12, datatype: int32, description: 'Nearby seconds-confirmed small ext. src., 12um'}
+# - {name: ses1_25, datatype: int32, description: 'Nearby seconds-confirmed small ext. src., 25um'}
+# - {name: ses1_60, datatype: int32, description: 'Nearby seconds-confirmed small ext. src., 60um'}
+# - {name: ses1_100, datatype: int32, description: 'Nearby seconds-confirmed small ext. src., 100u'}
+# - {name: ses2_12, datatype: int32, description: 'Nearby weeks-confirmed small ext. src., 12um'}
+# - {name: ses2_25, datatype: int32, description: 'Nearby weeks-confirmed small ext. src., 25um'}
+# - {name: ses2_60, datatype: int32, description: 'Nearby weeks-confirmed small ext. src., 60um'}
+# - {name: ses2_100, datatype: int32, description: 'Nearby weeks-confirmed small ext. src., 100um'}
+# - name: hsdflag
+#   datatype: string
+#   description: High source density bin flag, hex encoded
+#   meta: !!omap
+#   - {_votable_string_dtype: char}
+#   - {_votable_arraysize: '*'}
+#   subtype: json
+# - {name: cirr1, datatype: int32, description: Number of nearby 100 micron only WSDB sources}
+# - {name: cirr2, datatype: int32, description: 100 micron sky brightness ratio to flux den.}
+# - {name: cirr3, unit: MJy / sr, datatype: int32, description: Total 100 micron sky surface brightness}
+# - {name: nid, datatype: int32, description: Number of positional associations}
+# - {name: idtype, datatype: int32, description: Type of object}
+# - {name: mhcon, datatype: int32, description: Possible number of HCONs}
+# - {name: fcor_12, datatype: int32, description: Flux correction factor applied (times 1000)}
+# - {name: fcor_25, datatype: int32, description: Flux correction factor applied (times 1000)}
+# - {name: fcor_60, datatype: int32, description: Flux correction factor applied (times 1000)}
+# - {name: fcor_100, datatype: int32, description: Flux correction factor applied (times 1000)}
+# - name: rat_12_25
+#   datatype: float32
+#   format: '{:.4f}'
+#   description: =fnu_12 / fnu_25
+#   meta: !!omap
+#   - {precision: F4}
+# - name: err_12_25
+#   datatype: float32
+#   format: '{:.2f}'
+#   description: = % uncertainty in rat_12_25, -1=upperlim, -2=lowerlim
+#   meta: !!omap
+#   - {precision: F2}
+# - name: rat_25_60
+#   datatype: float32
+#   format: '{:.4f}'
+#   description: =fnu_25 / fnu_60
+#   meta: !!omap
+#   - {precision: F4}
+# - name: err_25_60
+#   datatype: float32
+#   format: '{:.2f}'
+#   description: = % uncertainty in rat_25_60, -1=upperlim, -2=lowerlim
+#   meta: !!omap
+#   - {precision: F2}
+# - name: rat_60_100
+#   datatype: float32
+#   format: '{:.4f}'
+#   description: =fnu_60 / fnu_100
+#   meta: !!omap
+#   - {precision: F4}
+# - name: err_60_100
+#   datatype: float32
+#   format: '{:.2f}'
+#   description: = % uncertainty in rat_60_100, -1=upperlim, -2=lowerlim
+#   meta: !!omap
+#   - {precision: F2}
+# - name: glon
+#   unit: deg
+#   datatype: float32
+#   format: '{:.4f}'
+#   description: =Galactic Longitude, epoch B1983.5
+#   meta: !!omap
+#   - {ucd: pos.galactic.lon}
+#   - {precision: F4}
+# - name: glat
+#   unit: deg
+#   datatype: float32
+#   format: '{:.4f}'
+#   description: =Galactic Latitude, epoch B1983.5
+#   meta: !!omap
+#   - {ucd: pos.galactic.lat}
+#   - {precision: F4}
+# - name: elon
+#   unit: deg
+#   datatype: float32
+#   format: '{:.4f}'
+#   description: =Ecliptic Longitude, equinox J2000.0, epoch B1983.5
+#   meta: !!omap
+#   - {ucd: pos.ecliptic.lon}
+#   - {precision: F4}
+# - name: elat
+#   unit: deg
+#   datatype: float32
+#   format: '{:.4f}'
+#   description: =Ecliptic Latitude, equinox J2000.0, epoch B1983.5
+#   meta: !!omap
+#   - {ucd: pos.ecliptic.lat}
+#   - {precision: F4}
+# - name: ra
+#   unit: deg
+#   datatype: float32
+#   format: '{:.6f}'
+#   description: =RA equinox J2000.0, epoch B1983.5
+#   meta: !!omap
+#   - {ucd: pos.eq.ra;meta.main}
+#   - {precision: F6}
+# - name: dec
+#   unit: deg
+#   datatype: float32
+#   format: '{:.6f}'
+#   description: =Dec equinox J2000.0, epoch B1983.5
+#   meta: !!omap
+#   - {ucd: pos.eq.dec;meta.main}
+#   - {precision: F6}
+# - name: cra
+#   datatype: string
+#   description: =RA equinox J2000.0, epoch B1983.5
+#   meta: !!omap
+#   - {_votable_string_dtype: char}
+#   - {_votable_arraysize: '*'}
+#   subtype: json
+# - name: cdec
+#   datatype: string
+#   description: =Dec equinox J2000.0, epoch B1983.5
+#   meta: !!omap
+#   - {_votable_string_dtype: char}
+#   - {_votable_arraysize: '*'}
+#   subtype: json
+# - name: ra1950
+#   unit: deg
+#   datatype: float32
+#   format: '{:.4f}'
+#   description: =RA equinox B1950.0, epoch B1983.5
+#   meta: !!omap
+#   - {precision: F4}
+# - name: dec1950
+#   unit: deg
+#   datatype: float32
+#   format: '{:.4f}'
+#   description: =Dec equinox B1950.0, epoch B1983.5
+#   meta: !!omap
+#   - {precision: F4}
+# - name: cra1950
+#   datatype: string
+#   description: =RA equinox B1950.0, epoch B1983.5
+#   meta: !!omap
+#   - {_votable_string_dtype: char}
+#   - {_votable_arraysize: '*'}
+#   subtype: json
+# - name: cdec1950
+#   datatype: string
+#   description: =Dec equinox B1950.0, epoch B1983.5
+#   meta: !!omap
+#   - {_votable_string_dtype: char}
+#   - {_votable_arraysize: '*'}
+#   subtype: json
+# - name: cntr
+#   datatype: int64
+#   description: =source number (sequential integer)
+#   meta: !!omap
+#   - {ucd: meta.record;meta.main}
+# - name: x
+#   datatype: float64
+#   format: '{:.16f}'
+#   description: =Unit sphere x coordinate
+#   meta: !!omap
+#   - {ucd: pos.cartesian.x}
+#   - {precision: F16}
+# - name: y
+#   datatype: float64
+#   format: '{:.16f}'
+#   description: =Unit sphere y coordinate
+#   meta: !!omap
+#   - {ucd: pos.cartesian.y}
+#   - {precision: F16}
+# - name: z
+#   datatype: float64
+#   format: '{:.16f}'
+#   description: =Unit sphere z coordinate
+#   meta: !!omap
+#   - {ucd: pos.cartesian.z}
+#   - {precision: F16}
+# - name: spt_ind
+#   datatype: int64
+#   description: =Unit sphere spatial (x,y,z) index key
+#   meta: !!omap
+#   - {ucd: pos.HTM}
+# schema: astropy-2.0
+pscname rah ram ras decsign decd decm decs semimajor semiminor posang nhcon fnu_12 fnu_25 fnu_60 fnu_100 fqual_12 fqual_25 fqual_60 fqual_100 nlrs lrschar relunc_12 relunc_25 relunc_60 relunc_100 tsnr_12 tsnr_25 tsnr_60 tsnr_100 cc_12 cc_25 cc_60 cc_100 var disc confuse pnearh pnearw ses1_12 ses1_25 ses1_60 ses1_100 ses2_12 ses2_25 ses2_60 ses2_100 hsdflag cirr1 cirr2 cirr3 nid idtype mhcon fcor_12 fcor_25 fcor_60 fcor_100 rat_12_25 err_12_25 rat_25_60 err_25_60 rat_60_100 err_60_100 glon glat elon elat ra dec cra cdec ra1950 dec1950 cra1950 cdec1950 cntr x y z spt_ind
+"""07061-0414""" 7 6 9.8 """-""" 4 14 17 27 7 99 3 14.08 71.0 529.1 615.9 3 3 3 3 0 """""" 11 4 6 7 1770 7263 30000 6947 """B""" """A""" """A""" """A""" 4 """0""" """2""" 0 0 3 3 4 3 1 1 1 1 """0""" 5 2 31 4 3 "" "" "" "" "" 0.1983 11.7 0.1342 7.21 0.8591 9.22 218.7392 1.8472 109.2149 -26.6205 107.16149 -4.318754 """070838.8""" """-041908""" 106.5408 -4.2381 """070609.8""" """-041417""" 50607 -0.2942281107023431 0.9527638523969896 -0.0753051156175827 110020202

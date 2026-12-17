@@ -1,0 +1,1167 @@
+# %ECSV 1.0
+# ---
+# datatype:
+# - name: objid
+#   datatype: string
+#   description: Object ID
+#   meta: !!omap
+#   - {ucd: meta.id;meta.main}
+#   - {_votable_string_dtype: char}
+#   - {_votable_arraysize: '*'}
+#   subtype: json
+# - {name: crowded, datatype: int64, description: Crowded field flag}
+# - {name: badbkgmatch, datatype: int64, description: Bad Background Match flag}
+# - name: ra
+#   unit: deg
+#   datatype: float64
+#   format: '{:.6f}'
+#   description: Right Ascension (J2000)
+#   meta: !!omap
+#   - {ucd: pos.eq.ra;meta.main}
+#   - {precision: F6}
+# - name: dec
+#   unit: deg
+#   datatype: float64
+#   format: '{:.6f}'
+#   description: Declination (J2000)
+#   meta: !!omap
+#   - {ucd: pos.eq.dec;meta.main}
+#   - {precision: F6}
+# - name: l
+#   unit: deg
+#   datatype: float64
+#   format: '{:.6f}'
+#   description: Galactic Longitude
+#   meta: !!omap
+#   - {precision: F6}
+# - name: b
+#   unit: deg
+#   datatype: float64
+#   format: '{:.6f}'
+#   description: Galactic Latitude
+#   meta: !!omap
+#   - {precision: F6}
+# - {name: nmatches, datatype: int64, description: Number of possible matches}
+# - {name: nreject, datatype: int64, description: Number of possible matches rejected}
+# - {name: nbands, datatype: int64, description: Number of bands with 10 sigma detections}
+# - {name: i1_fluxtype, datatype: int64, description: IRAC Ch1 Flux Type Flag}
+# - {name: i2_fluxtype, datatype: int64, description: IRAC Ch2 Flux Type Flag}
+# - {name: i3_fluxtype, datatype: int64, description: IRAC Ch3 Flux Type Flag}
+# - {name: i4_fluxtype, datatype: int64, description: IRAC Ch4 Flux Type Flag}
+# - {name: m1_fluxtype, datatype: int64, description: MIPS Ch1 Flux Type Flag}
+# - {name: i1_fluxflag, datatype: int64, description: IRAC Ch1 Flux Flag}
+# - {name: i2_fluxflag, datatype: int64, description: IRAC Ch2 Flux Flag}
+# - {name: i3_fluxflag, datatype: int64, description: IRAC Ch3 Flux Flag}
+# - {name: i4_fluxflag, datatype: int64, description: IRAC Ch4 Flux Flag}
+# - {name: m1_fluxflag, datatype: int64, description: MIPS Ch1 Flux Flag}
+# - {name: i1_softsatflag, datatype: int64, description: IRAC Ch1 Soft Saturation Flag}
+# - {name: i2_softsatflag, datatype: int64, description: IRAC Ch2 Soft Saturation Flag}
+# - {name: i3_softsatflag, datatype: int64, description: IRAC Ch3 Soft Saturation Flag}
+# - {name: i4_softsatflag, datatype: int64, description: IRAC Ch4 Soft Saturation Flag}
+# - name: i1_f_ap1
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: IRAC Ch1 flux density (3.8 arcsec diameter aperture)
+#   meta: !!omap
+#   - {precision: E3}
+# - name: i1_df_ap1
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: IRAC Ch1 flux density uncertainty (3.8 arcsec diameter aperture)
+#   meta: !!omap
+#   - {precision: E3}
+# - name: i1_f_ap2
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: IRAC Ch1 flux density (5.8 arcsec diameter aperture)
+#   meta: !!omap
+#   - {precision: E3}
+# - name: i1_df_ap2
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: IRAC Ch1 flux density uncertainty (5.8 arcsec diameter aperture)
+#   meta: !!omap
+#   - {precision: E3}
+# - name: i1_f_ap1_bf
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: IRAC Ch1 bandfill flux density (3.8 arcsec diameter aperture)
+#   meta: !!omap
+#   - {precision: E3}
+# - name: i1_df_ap1_bf
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: IRAC Ch1 bandfill flux density uncertainty (3.8 arcsec diameter aperture)
+#   meta: !!omap
+#   - {precision: E3}
+# - name: i1_f_ap2_bf
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: IRAC Ch1 bandfill flux density (5.8 arcsec diameter aperture)
+#   meta: !!omap
+#   - {precision: E3}
+# - name: i1_df_ap2_bf
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: IRAC Ch1 bandfill flux density uncertainty (5.8 arcsec diameter aperture)
+#   meta: !!omap
+#   - {precision: E3}
+# - name: i1_f_ap1_3siglim
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: IRAC Ch1 3 sigma flux density limit (3.8 arcsec diameter aperture)
+#   meta: !!omap
+#   - {precision: E3}
+# - name: i1_f_ap2_3siglim
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: IRAC Ch1 3 sigma flux density limit (5.8 arcsec diameter aperture)
+#   meta: !!omap
+#   - {precision: E3}
+# - name: i2_f_ap1
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: IRAC Ch2 flux density (3.8 arcsec diameter aperture)
+#   meta: !!omap
+#   - {precision: E3}
+# - name: i2_df_ap1
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: IRAC Ch2 flux density uncertainty (3.8 arcsec diameter aperture)
+#   meta: !!omap
+#   - {precision: E3}
+# - name: i2_f_ap2
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: IRAC Ch2 flux density (5.8 arcsec diameter aperture)
+#   meta: !!omap
+#   - {precision: E3}
+# - name: i2_df_ap2
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: IRAC Ch2 flux density uncertainty (5.8 arcsec diameter aperture)
+#   meta: !!omap
+#   - {precision: E3}
+# - name: i2_f_ap1_bf
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: IRAC Ch2 bandfill flux density (3.8 arcsec diameter aperture)
+#   meta: !!omap
+#   - {precision: E3}
+# - name: i2_df_ap1_bf
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: IRAC Ch2 bandfill flux density uncertainty (3.8 arcsec diameter aperture)
+#   meta: !!omap
+#   - {precision: E3}
+# - name: i2_f_ap2_bf
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: IRAC Ch2 bandfill flux density (5.8 arcsec diameter aperture)
+#   meta: !!omap
+#   - {precision: E3}
+# - name: i2_df_ap2_bf
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: IRAC Ch2 bandfill flux density uncertainty (5.8 arcsec diameter aperture)
+#   meta: !!omap
+#   - {precision: E3}
+# - name: i2_f_ap1_3siglim
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: IRAC Ch2 3 sigma flux density limit (3.8 arcsec diameter aperture)
+#   meta: !!omap
+#   - {precision: E3}
+# - name: i2_f_ap2_3siglim
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: IRAC Ch2 3 sigma flux density limit (5.8 arcsec diameter aperture)
+#   meta: !!omap
+#   - {precision: E3}
+# - name: i3_f_ap1
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: IRAC Ch3 flux density (3.8 arcsec diameter aperture)
+#   meta: !!omap
+#   - {precision: E3}
+# - name: i3_df_ap1
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: IRAC Ch3 flux density uncertainty (3.8 arcsec diameter aperture)
+#   meta: !!omap
+#   - {precision: E3}
+# - name: i3_f_ap2
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: IRAC Ch3 flux density (5.8 arcsec diameter aperture)
+#   meta: !!omap
+#   - {precision: E3}
+# - name: i3_df_ap2
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: IRAC Ch3 flux density uncertainty (5.8 arcsec diameter aperture)
+#   meta: !!omap
+#   - {precision: E3}
+# - name: i3_f_ap1_bf
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: IRAC Ch3 bandfill flux density (3.8 arcsec diameter aperture)
+#   meta: !!omap
+#   - {precision: E3}
+# - name: i3_df_ap1_bf
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: IRAC Ch3 bandfill flux density uncertainty (3.8 arcsec diameter aperture)
+#   meta: !!omap
+#   - {precision: E3}
+# - name: i3_f_ap2_bf
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: IRAC Ch3 bandfill flux density (5.8 arcsec diameter aperture)
+#   meta: !!omap
+#   - {precision: E3}
+# - name: i3_df_ap2_bf
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: IRAC Ch3 bandfill flux density uncertainty (5.8 arcsec diameter aperture)
+#   meta: !!omap
+#   - {precision: E3}
+# - name: i3_f_ap1_3siglim
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: IRAC Ch3 3 sigma flux density limit (3.8 arcsec diameter aperture)
+#   meta: !!omap
+#   - {precision: E3}
+# - name: i3_f_ap2_3siglim
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: IRAC Ch3 3 sigma flux density limit (5.8 arcsec diameter aperture)
+#   meta: !!omap
+#   - {precision: E3}
+# - name: i4_f_ap1
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: IRAC Ch4 flux density (3.8 arcsec diameter aperture)
+#   meta: !!omap
+#   - {precision: E3}
+# - name: i4_df_ap1
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: IRAC Ch4 flux density uncertainty (3.8 arcsec diameter aperture)
+#   meta: !!omap
+#   - {precision: E3}
+# - name: i4_f_ap2
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: IRAC Ch4 flux density (5.8 arcsec diameter aperture)
+#   meta: !!omap
+#   - {precision: E3}
+# - name: i4_df_ap2
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: IRAC Ch4 flux density uncertainty (5.8 arcsec diameter aperture)
+#   meta: !!omap
+#   - {precision: E3}
+# - name: i4_f_ap1_bf
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: IRAC Ch4 bandfill flux density (3.8 arcsec diameter aperture)
+#   meta: !!omap
+#   - {precision: E3}
+# - name: i4_df_ap1_bf
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: IRAC Ch4 bandfill flux density uncertainty (3.8 arcsec diameter aperture)
+#   meta: !!omap
+#   - {precision: E3}
+# - name: i4_f_ap2_bf
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: IRAC Ch4 bandfill flux density (5.8 arcsec diameter aperture)
+#   meta: !!omap
+#   - {precision: E3}
+# - name: i4_df_ap2_bf
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: IRAC Ch4 bandfill flux density uncertainty (5.8 arcsec diameter aperture)
+#   meta: !!omap
+#   - {precision: E3}
+# - name: i4_f_ap1_3siglim
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: IRAC Ch4 3 sigma flux density limit (3.8 arcsec diameter aperture)
+#   meta: !!omap
+#   - {precision: E3}
+# - name: i4_f_ap2_3siglim
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: IRAC Ch4 3 sigma flux density limit (5.8 arcsec diameter aperture)
+#   meta: !!omap
+#   - {precision: E3}
+# - name: m1_f_psf
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: MIPS Ch1 PSF fit flux density
+#   meta: !!omap
+#   - {precision: E3}
+# - name: m1_df_psf
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: MIPS Ch1 PSF fit flux density uncertainty
+#   meta: !!omap
+#   - {precision: E3}
+# - name: m1_f_ap
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: MIPS Ch1 aperture flux density
+#   meta: !!omap
+#   - {precision: E3}
+# - name: m1_df_ap
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: MIPS Ch1 aperture flux density uncertainty
+#   meta: !!omap
+#   - {precision: E3}
+# - name: m1_f_psf_bf
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: MIPS Ch1 PSF bandfill flux density
+#   meta: !!omap
+#   - {precision: E3}
+# - name: m1_df_psf_bf
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: MIPS Ch1 PSF bandfill flux density uncertainty
+#   meta: !!omap
+#   - {precision: E3}
+# - name: m1_f_ap_bf
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: MIPS Ch1 aperture bandfill flux density
+#   meta: !!omap
+#   - {precision: E3}
+# - name: m1_df_ap_bf
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: MIPS Ch1 aperture bandfill flux density uncertainty
+#   meta: !!omap
+#   - {precision: E3}
+# - name: m1_f_psf_3siglim
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: MIPS Ch1 PSF 3 sigma flux density limit
+#   meta: !!omap
+#   - {precision: E3}
+# - name: m1_f_ap_3siglim
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: MIPS Ch1 aperture 3 sigma flux density limit
+#   meta: !!omap
+#   - {precision: E3}
+# - name: i1_extfrac
+#   datatype: float64
+#   format: '{:.2f}'
+#   description: IRAC Ch1 fraction of pixels in extended source region
+#   meta: !!omap
+#   - {precision: F2}
+# - name: i2_extfrac
+#   datatype: float64
+#   format: '{:.2f}'
+#   description: IRAC Ch2 fraction of pixels in extended source region
+#   meta: !!omap
+#   - {precision: F2}
+# - name: i3_extfrac
+#   datatype: float64
+#   format: '{:.2f}'
+#   description: IRAC Ch3 fraction of pixels in extended source region
+#   meta: !!omap
+#   - {precision: F2}
+# - name: i4_extfrac
+#   datatype: float64
+#   format: '{:.2f}'
+#   description: IRAC Ch4 fraction of pixels in extended source region
+#   meta: !!omap
+#   - {precision: F2}
+# - name: m1_extfrac
+#   datatype: float64
+#   format: '{:.2f}'
+#   description: MIPS Ch1 fraction of pixels in extended source region
+#   meta: !!omap
+#   - {precision: F2}
+# - name: i1_brtfrac
+#   datatype: float64
+#   format: '{:.2f}'
+#   description: IRAC Ch1 fraction of pixels in bright source region
+#   meta: !!omap
+#   - {precision: F2}
+# - name: i2_brtfrac
+#   datatype: float64
+#   format: '{:.2f}'
+#   description: IRAC Ch2 fraction of pixels in bright source region
+#   meta: !!omap
+#   - {precision: F2}
+# - name: i3_brtfrac
+#   datatype: float64
+#   format: '{:.2f}'
+#   description: IRAC Ch3 fraction of pixels in bright source region
+#   meta: !!omap
+#   - {precision: F2}
+# - name: i4_brtfrac
+#   datatype: float64
+#   format: '{:.2f}'
+#   description: IRAC Ch4 fraction of pixels in bright source region
+#   meta: !!omap
+#   - {precision: F2}
+# - name: m1_brtfrac
+#   datatype: float64
+#   format: '{:.2f}'
+#   description: MIPS Ch1 fraction of pixels in bright source region
+#   meta: !!omap
+#   - {precision: F2}
+# - name: i1_snr
+#   datatype: float64
+#   format: '{:.1f}'
+#   description: IRAC Ch1 signal-to-noise
+#   meta: !!omap
+#   - {precision: F1}
+# - name: i2_snr
+#   datatype: float64
+#   format: '{:.1f}'
+#   description: IRAC Ch2 signal-to-noise
+#   meta: !!omap
+#   - {precision: F1}
+# - name: i3_snr
+#   datatype: float64
+#   format: '{:.1f}'
+#   description: IRAC Ch3 signal-to-noise
+#   meta: !!omap
+#   - {precision: F1}
+# - name: i4_snr
+#   datatype: float64
+#   format: '{:.1f}'
+#   description: IRAC Ch4 signal-to-noise
+#   meta: !!omap
+#   - {precision: F1}
+# - name: m1_snr
+#   datatype: float64
+#   format: '{:.1f}'
+#   description: MIPS Ch1 signal-to-noise
+#   meta: !!omap
+#   - {precision: F1}
+# - name: i1_x
+#   unit: pix
+#   datatype: float64
+#   format: '{:.2f}'
+#   description: IRAC Ch1 x pixel position
+#   meta: !!omap
+#   - {precision: F2}
+# - name: i1_y
+#   unit: pix
+#   datatype: float64
+#   format: '{:.2f}'
+#   description: IRAC Ch1 y pixel position
+#   meta: !!omap
+#   - {precision: F2}
+# - name: i2_x
+#   unit: pix
+#   datatype: float64
+#   format: '{:.2f}'
+#   description: IRAC Ch2 x pixel position
+#   meta: !!omap
+#   - {precision: F2}
+# - name: i2_y
+#   unit: pix
+#   datatype: float64
+#   format: '{:.2f}'
+#   description: IRAC Ch2 y pixel position
+#   meta: !!omap
+#   - {precision: F2}
+# - name: i3_x
+#   unit: pix
+#   datatype: float64
+#   format: '{:.2f}'
+#   description: IRAC Ch3 x pixel position
+#   meta: !!omap
+#   - {precision: F2}
+# - name: i3_y
+#   unit: pix
+#   datatype: float64
+#   format: '{:.2f}'
+#   description: IRAC Ch3 y pixel position
+#   meta: !!omap
+#   - {precision: F2}
+# - name: i4_x
+#   unit: pix
+#   datatype: float64
+#   format: '{:.2f}'
+#   description: IRAC Ch4 x pixel position
+#   meta: !!omap
+#   - {precision: F2}
+# - name: i4_y
+#   unit: pix
+#   datatype: float64
+#   format: '{:.2f}'
+#   description: IRAC Ch4 y pixel position
+#   meta: !!omap
+#   - {precision: F2}
+# - name: m1_x
+#   unit: pix
+#   datatype: float64
+#   format: '{:.2f}'
+#   description: MIPS Ch1 x pixel position
+#   meta: !!omap
+#   - {precision: F2}
+# - name: m1_y
+#   unit: pix
+#   datatype: float64
+#   format: '{:.2f}'
+#   description: MIPS Ch1 y pixel position
+#   meta: !!omap
+#   - {precision: F2}
+# - name: i1_ra
+#   unit: deg
+#   datatype: float64
+#   format: '{:.6f}'
+#   description: IRAC Ch1 Right Ascension
+#   meta: !!omap
+#   - {precision: F6}
+# - name: i1_dec
+#   unit: deg
+#   datatype: float64
+#   format: '{:.6f}'
+#   description: IRAC Ch1 Declination
+#   meta: !!omap
+#   - {precision: F6}
+# - name: i2_ra
+#   unit: deg
+#   datatype: float64
+#   format: '{:.6f}'
+#   description: IRAC Ch2 Right Ascension
+#   meta: !!omap
+#   - {precision: F6}
+# - name: i2_dec
+#   unit: deg
+#   datatype: float64
+#   format: '{:.6f}'
+#   description: IRAC Ch2 Declination
+#   meta: !!omap
+#   - {precision: F6}
+# - name: i3_ra
+#   unit: deg
+#   datatype: float64
+#   format: '{:.6f}'
+#   description: IRAC Ch3 Right Ascension
+#   meta: !!omap
+#   - {precision: F6}
+# - name: i3_dec
+#   unit: deg
+#   datatype: float64
+#   format: '{:.6f}'
+#   description: IRAC Ch3 Declination
+#   meta: !!omap
+#   - {precision: F6}
+# - name: i4_ra
+#   unit: deg
+#   datatype: float64
+#   format: '{:.6f}'
+#   description: IRAC Ch4 Right Ascension
+#   meta: !!omap
+#   - {precision: F6}
+# - name: i4_dec
+#   unit: deg
+#   datatype: float64
+#   format: '{:.6f}'
+#   description: IRAC Ch4 Declination
+#   meta: !!omap
+#   - {precision: F6}
+# - name: m1_ra
+#   unit: deg
+#   datatype: float64
+#   format: '{:.6f}'
+#   description: MIPS Ch1 Right Ascension
+#   meta: !!omap
+#   - {precision: F6}
+# - name: m1_dec
+#   unit: deg
+#   datatype: float64
+#   format: '{:.6f}'
+#   description: MIPS Ch1 Declination
+#   meta: !!omap
+#   - {precision: F6}
+# - name: i1_peakflux
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: IRAC Ch1 peak flux density
+#   meta: !!omap
+#   - {precision: E3}
+# - name: i2_peakflux
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: IRAC Ch2 peak flux density
+#   meta: !!omap
+#   - {precision: E3}
+# - name: i3_peakflux
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: IRAC Ch3 peak flux density
+#   meta: !!omap
+#   - {precision: E3}
+# - name: i4_peakflux
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: IRAC Ch4 peak flux density
+#   meta: !!omap
+#   - {precision: E3}
+# - name: i1_peakdist
+#   unit: arcsec
+#   datatype: float64
+#   format: '{:.2f}'
+#   description: IRAC Ch1 distance from peak to centroid
+#   meta: !!omap
+#   - {precision: F2}
+# - name: i2_peakdist
+#   unit: arcsec
+#   datatype: float64
+#   format: '{:.2f}'
+#   description: IRAC Ch2 distance from peak to centroid
+#   meta: !!omap
+#   - {precision: F2}
+# - name: i3_peakdist
+#   unit: arcsec
+#   datatype: float64
+#   format: '{:.2f}'
+#   description: IRAC Ch3 distance from peak to centroid
+#   meta: !!omap
+#   - {precision: F2}
+# - name: i4_peakdist
+#   unit: arcsec
+#   datatype: float64
+#   format: '{:.2f}'
+#   description: IRAC Ch4 distance from peak to centroid
+#   meta: !!omap
+#   - {precision: F2}
+# - name: i1_fwhm
+#   unit: arcsec
+#   datatype: float64
+#   format: '{:.1f}'
+#   description: IRAC Ch1 Full width at half max
+#   meta: !!omap
+#   - {precision: F1}
+# - name: i2_fwhm
+#   unit: arcsec
+#   datatype: float64
+#   format: '{:.1f}'
+#   description: IRAC Ch2 Full width at half max
+#   meta: !!omap
+#   - {precision: F1}
+# - name: i3_fwhm
+#   unit: arcsec
+#   datatype: float64
+#   format: '{:.1f}'
+#   description: IRAC Ch3 Full width at half max
+#   meta: !!omap
+#   - {precision: F1}
+# - name: i4_fwhm
+#   unit: arcsec
+#   datatype: float64
+#   format: '{:.1f}'
+#   description: IRAC Ch4 Full width at half max
+#   meta: !!omap
+#   - {precision: F1}
+# - name: m1_fwhm
+#   unit: arcsec
+#   datatype: float64
+#   format: '{:.1f}'
+#   description: MIPS Ch1 Full width at half max
+#   meta: !!omap
+#   - {precision: F1}
+# - name: i1_a
+#   unit: arcsec
+#   datatype: float64
+#   format: '{:.1f}'
+#   description: IRAC Ch1 semi-major axis
+#   meta: !!omap
+#   - {precision: F1}
+# - name: i1_b
+#   unit: arcsec
+#   datatype: float64
+#   format: '{:.1f}'
+#   description: IRAC Ch1 semi-minor axis
+#   meta: !!omap
+#   - {precision: F1}
+# - name: i2_a
+#   unit: arcsec
+#   datatype: float64
+#   format: '{:.1f}'
+#   description: IRAC Ch2 semi-major axis
+#   meta: !!omap
+#   - {precision: F1}
+# - name: i2_b
+#   unit: arcsec
+#   datatype: float64
+#   format: '{:.1f}'
+#   description: IRAC Ch2 semi-minor axis
+#   meta: !!omap
+#   - {precision: F1}
+# - name: i3_a
+#   unit: arcsec
+#   datatype: float64
+#   format: '{:.1f}'
+#   description: IRAC Ch3 semi-major axis
+#   meta: !!omap
+#   - {precision: F1}
+# - name: i3_b
+#   unit: arcsec
+#   datatype: float64
+#   format: '{:.1f}'
+#   description: IRAC Ch3 semi-minor axis
+#   meta: !!omap
+#   - {precision: F1}
+# - name: i4_a
+#   unit: arcsec
+#   datatype: float64
+#   format: '{:.1f}'
+#   description: IRAC Ch4 semi-major axis
+#   meta: !!omap
+#   - {precision: F1}
+# - name: i4_b
+#   unit: arcsec
+#   datatype: float64
+#   format: '{:.1f}'
+#   description: IRAC Ch4 semi-minor axis
+#   meta: !!omap
+#   - {precision: F1}
+# - {name: i1_seflags, datatype: int64, description: IRAC Ch1 SExtractor flags}
+# - {name: i2_seflags, datatype: int64, description: IRAC Ch2 SExtractor flags}
+# - {name: i3_seflags, datatype: int64, description: IRAC Ch3 SExtractor flags}
+# - {name: i4_seflags, datatype: int64, description: IRAC Ch4 SExtractor flags}
+# - name: m1_dflag
+#   unit: arcsec
+#   datatype: string
+#   description: MIPS Ch1 Deblending Flag
+#   meta: !!omap
+#   - {_votable_string_dtype: char}
+#   - {_votable_arraysize: '*'}
+#   subtype: json
+# - {name: m1_sflag, unit: arcsec, datatype: int64, description: MIPS Ch1 Apex Status Flag}
+# - name: i1_gain
+#   unit: '''electron''/count'
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: IRAC Ch1 gain
+#   meta: !!omap
+#   - {precision: E3}
+# - name: i2_gain
+#   unit: '''electron''/count'
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: IRAC Ch2 gain
+#   meta: !!omap
+#   - {precision: E3}
+# - name: i3_gain
+#   unit: '''electron''/count'
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: IRAC Ch3 gain
+#   meta: !!omap
+#   - {precision: E3}
+# - name: i4_gain
+#   unit: '''electron''/count'
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: IRAC Ch4 gain
+#   meta: !!omap
+#   - {precision: E3}
+# - name: m1_gain
+#   unit: '''electron''/count'
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: MIPS Ch1 gain
+#   meta: !!omap
+#   - {precision: E3}
+# - name: i1_meannoise
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: IRAC Ch1 noise at position
+#   meta: !!omap
+#   - {precision: E3}
+# - name: i2_meannoise
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: IRAC Ch2 noise at position
+#   meta: !!omap
+#   - {precision: E3}
+# - name: i3_meannoise
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: IRAC Ch3 noise at position
+#   meta: !!omap
+#   - {precision: E3}
+# - name: i4_meannoise
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: IRAC Ch4 noise at position
+#   meta: !!omap
+#   - {precision: E3}
+# - name: m1_meannoise
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: IRAC Ch4 noise at position
+#   meta: !!omap
+#   - {precision: E3}
+# - name: i1_area
+#   unit: deg**2
+#   datatype: float64
+#   format: '{:.6f}'
+#   description: IRAC Ch1 area with mean noise in REGID
+#   meta: !!omap
+#   - {precision: F6}
+# - name: i2_area
+#   unit: deg**2
+#   datatype: float64
+#   format: '{:.6f}'
+#   description: IRAC Ch2 area with mean noise in REGID
+#   meta: !!omap
+#   - {precision: F6}
+# - name: i3_area
+#   unit: deg**2
+#   datatype: float64
+#   format: '{:.6f}'
+#   description: IRAC Ch3 area with mean noise in REGID
+#   meta: !!omap
+#   - {precision: F6}
+# - name: i4_area
+#   unit: deg**2
+#   datatype: float64
+#   format: '{:.6f}'
+#   description: IRAC Ch4 area with mean noise in REGID
+#   meta: !!omap
+#   - {precision: F6}
+# - name: m1_area
+#   unit: deg**2
+#   datatype: float64
+#   format: '{:.6f}'
+#   description: MIPS Ch1 area with mean noise in REGID
+#   meta: !!omap
+#   - {precision: F6}
+# - {name: smid, datatype: int64, description: Super-Mosaic ID}
+# - name: regid
+#   datatype: string
+#   description: Region ID
+#   meta: !!omap
+#   - {_votable_string_dtype: char}
+#   - {_votable_arraysize: '*'}
+#   subtype: json
+# - {name: irac_obstype, datatype: int64, description: IRAC Observation Type}
+# - {name: mips_obstype, datatype: int64, description: MIPS Observation Type}
+# - name: i1_coverage
+#   datatype: float64
+#   format: '{:.2f}'
+#   description: IRAC Ch1 coverage
+#   meta: !!omap
+#   - {precision: F2}
+# - name: i2_coverage
+#   datatype: float64
+#   format: '{:.2f}'
+#   description: IRAC Ch2 coverage
+#   meta: !!omap
+#   - {precision: F2}
+# - name: i3_coverage
+#   datatype: float64
+#   format: '{:.2f}'
+#   description: IRAC Ch3 coverage
+#   meta: !!omap
+#   - {precision: F2}
+# - name: i4_coverage
+#   datatype: float64
+#   format: '{:.2f}'
+#   description: IRAC Ch4 coverage
+#   meta: !!omap
+#   - {precision: F2}
+# - name: m1_coverage
+#   datatype: float64
+#   format: '{:.2f}'
+#   description: MIPS Ch1 coverage
+#   meta: !!omap
+#   - {precision: F2}
+# - {name: twomass_key, datatype: int64, description: 2MASS Unique ID key}
+# - {name: twomass_assoc, datatype: int64, description: 2MASS Association flag}
+# - name: twomass_ra
+#   unit: deg
+#   datatype: float64
+#   format: '{:.6f}'
+#   description: 2MASS Right Ascension
+#   meta: !!omap
+#   - {precision: F6}
+# - name: twomass_dec
+#   unit: deg
+#   datatype: float64
+#   format: '{:.6f}'
+#   description: 2MASS Declination
+#   meta: !!omap
+#   - {precision: F6}
+# - name: j
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: 2MASS J flux density
+#   meta: !!omap
+#   - {precision: E3}
+# - name: dj
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: 2MASS J flux density uncertainty
+#   meta: !!omap
+#   - {precision: E3}
+# - name: h
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: 2MASS H flux density
+#   meta: !!omap
+#   - {precision: E3}
+# - name: dh
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: 2MASS H flux density uncertainty
+#   meta: !!omap
+#   - {precision: E3}
+# - name: k
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: 2MASS K flux density
+#   meta: !!omap
+#   - {precision: E3}
+# - name: dk
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: 2MASS K flux density uncertainty
+#   meta: !!omap
+#   - {precision: E3}
+# - name: wise_ra
+#   unit: deg
+#   datatype: float64
+#   format: '{:.7f}'
+#   description: WISE J2000 right ascension with respect to the 2MASS PSC reference frame
+#   meta: !!omap
+#   - {precision: F7}
+# - name: wise_dec
+#   unit: deg
+#   datatype: float64
+#   format: '{:.7f}'
+#   description: WISE J2000 declination with respect to the 2MASS PSC reference frame
+#   meta: !!omap
+#   - {precision: F7}
+# - name: wise1
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: WISE W1 flux density or 95% upper limit if the W1 flux measurement has SNR<2
+#   meta: !!omap
+#   - {precision: E3}
+# - name: dwise1
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: WISE W1 photometric measurement uncertainty in flux density units
+#   meta: !!omap
+#   - {precision: E3}
+# - name: wise2
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: WISE W2 flux density or 95% upper limit if the W1 flux measurement has SNR<2
+#   meta: !!omap
+#   - {precision: E3}
+# - name: dwise2
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: WISE W2 photometric measurement uncertainty in flux density units
+#   meta: !!omap
+#   - {precision: E3}
+# - name: wise3
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: WISE W3 flux density or 95% upper limit if the W1 flux measurement has SNR<2
+#   meta: !!omap
+#   - {precision: E3}
+# - name: dwise3
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: WISE W3 photometric measurement uncertainty in flux density units
+#   meta: !!omap
+#   - {precision: E3}
+# - name: wise4
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: WISE W4 flux density or 95% upper limit if the W1 flux measurement has SNR<2
+#   meta: !!omap
+#   - {precision: E3}
+# - name: dwise4
+#   unit: uJy
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: WISE W4 photometric measurement uncertainty in flux density units
+#   meta: !!omap
+#   - {precision: E3}
+# - name: wise_cc_flags
+#   datatype: string
+#   description: WISE Contamination and confusion flag
+#   meta: !!omap
+#   - {_votable_string_dtype: char}
+#   - {_votable_arraysize: '*'}
+#   subtype: json
+# - {name: wise_ext_flg, datatype: int64, description: WISE Extended source flag}
+# - name: wise_var_flg
+#   datatype: string
+#   description: WISE Variability flag
+#   meta: !!omap
+#   - {_votable_string_dtype: char}
+#   - {_votable_arraysize: '*'}
+#   subtype: json
+# - name: wise_ph_qual
+#   datatype: string
+#   description: WISE Photometric quality flag
+#   meta: !!omap
+#   - {_votable_string_dtype: char}
+#   - {_votable_arraysize: '*'}
+#   subtype: json
+# - {name: wise_det_bit, datatype: int64, description: WISE Bit-encoded integer indicating bands in which a source has a detection}
+# - name: wise1rchi2
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: Reduced X^2 of the WISE W1 profile fit photometry measurement
+#   meta: !!omap
+#   - {precision: E3}
+# - {name: wise1m, datatype: int64, description: WISE W1 Integer frame coverage}
+# - {name: wise1nm, datatype: int64, description: WISE W1 Integer frame detection count}
+# - name: wise2rchi2
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: Reduced X^2 of the WISE W2 profile fit photometry measurement
+#   meta: !!omap
+#   - {precision: E3}
+# - {name: wise2m, datatype: int64, description: WISE W2 Integer frame coverage}
+# - {name: wise2nm, datatype: int64, description: WISE W2 Integer frame detection count}
+# - name: wise3rchi2
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: Reduced X^2 of the WISE W3 profile fit photometry measurement
+#   meta: !!omap
+#   - {precision: E3}
+# - {name: wise3m, datatype: int64, description: WISE W3 Integer frame coverage}
+# - {name: wise3nm, datatype: int64, description: WISE W3 Integer frame detection count}
+# - name: wise4rchi2
+#   datatype: float64
+#   format: '{:.3g}'
+#   description: Reduced X^2 of the WISE W4 profile fit photometry measurement
+#   meta: !!omap
+#   - {precision: E3}
+# - {name: wise4m, datatype: int64, description: WISE W4 Integer frame coverage}
+# - {name: wise4nm, datatype: int64, description: WISE W4 Integer frame detection count}
+# - name: x
+#   datatype: float64
+#   format: '{:.16f}'
+#   description: Unit sphere (x,y,z) position x value
+#   meta: !!omap
+#   - {ucd: pos.cartesian.x}
+#   - {precision: F16}
+# - name: y
+#   datatype: float64
+#   format: '{:.16f}'
+#   description: Unit sphere (x,y,z) position y value
+#   meta: !!omap
+#   - {ucd: pos.cartesian.y}
+#   - {precision: F16}
+# - name: z
+#   datatype: float64
+#   format: '{:.16f}'
+#   description: Unit sphere (x,y,z) position z value
+#   meta: !!omap
+#   - {ucd: pos.cartesian.z}
+#   - {precision: F16}
+# - name: spt_ind
+#   datatype: int64
+#   description: spatial index
+#   meta: !!omap
+#   - {ucd: pos.HTM}
+# - name: htm20
+#   datatype: int64
+#   description: spatial index
+#   meta: !!omap
+#   - {ucd: pos.HTM}
+# - name: cntr
+#   datatype: int64
+#   description: entry counter (key) number (unique within table)
+#   meta: !!omap
+#   - {ucd: meta.record;meta.main}
+# schema: astropy-2.0
+objid crowded badbkgmatch ra dec l b nmatches nreject nbands i1_fluxtype i2_fluxtype i3_fluxtype i4_fluxtype m1_fluxtype i1_fluxflag i2_fluxflag i3_fluxflag i4_fluxflag m1_fluxflag i1_softsatflag i2_softsatflag i3_softsatflag i4_softsatflag i1_f_ap1 i1_df_ap1 i1_f_ap2 i1_df_ap2 i1_f_ap1_bf i1_df_ap1_bf i1_f_ap2_bf i1_df_ap2_bf i1_f_ap1_3siglim i1_f_ap2_3siglim i2_f_ap1 i2_df_ap1 i2_f_ap2 i2_df_ap2 i2_f_ap1_bf i2_df_ap1_bf i2_f_ap2_bf i2_df_ap2_bf i2_f_ap1_3siglim i2_f_ap2_3siglim i3_f_ap1 i3_df_ap1 i3_f_ap2 i3_df_ap2 i3_f_ap1_bf i3_df_ap1_bf i3_f_ap2_bf i3_df_ap2_bf i3_f_ap1_3siglim i3_f_ap2_3siglim i4_f_ap1 i4_df_ap1 i4_f_ap2 i4_df_ap2 i4_f_ap1_bf i4_df_ap1_bf i4_f_ap2_bf i4_df_ap2_bf i4_f_ap1_3siglim i4_f_ap2_3siglim m1_f_psf m1_df_psf m1_f_ap m1_df_ap m1_f_psf_bf m1_df_psf_bf m1_f_ap_bf m1_df_ap_bf m1_f_psf_3siglim m1_f_ap_3siglim i1_extfrac i2_extfrac i3_extfrac i4_extfrac m1_extfrac i1_brtfrac i2_brtfrac i3_brtfrac i4_brtfrac m1_brtfrac i1_snr i2_snr i3_snr i4_snr m1_snr i1_x i1_y i2_x i2_y i3_x i3_y i4_x i4_y m1_x m1_y i1_ra i1_dec i2_ra i2_dec i3_ra i3_dec i4_ra i4_dec m1_ra m1_dec i1_peakflux i2_peakflux i3_peakflux i4_peakflux i1_peakdist i2_peakdist i3_peakdist i4_peakdist i1_fwhm i2_fwhm i3_fwhm i4_fwhm m1_fwhm i1_a i1_b i2_a i2_b i3_a i3_b i4_a i4_b i1_seflags i2_seflags i3_seflags i4_seflags m1_dflag m1_sflag i1_gain i2_gain i3_gain i4_gain m1_gain i1_meannoise i2_meannoise i3_meannoise i4_meannoise m1_meannoise i1_area i2_area i3_area i4_area m1_area smid regid irac_obstype mips_obstype i1_coverage i2_coverage i3_coverage i4_coverage m1_coverage twomass_key twomass_assoc twomass_ra twomass_dec j dj h dh k dk wise_ra wise_dec wise1 dwise1 wise2 dwise2 wise3 dwise3 wise4 dwise4 wise_cc_flags wise_ext_flg wise_var_flg wise_ph_qual wise_det_bit wise1rchi2 wise1m wise1nm wise2rchi2 wise2m wise2nm wise3rchi2 wise3m wise3nm wise4rchi2 wise4m wise4nm x y z spt_ind htm20 cntr
+"""SSTSL2 J070838.77-041905.2""" 0 1 107.161567 -4.31813 218.738589 1.847536 1 0 3 1 4 4 4 0 2 2 2 2 "" 0 0 0 33 58890.0 59.8 73570.0 60.6 "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" 0.0 0.0 0.0 0.0 "" 0.98 0.98 1.02 1.05 "" 984.8 940.7 905.3 2133.0 "" 859.32 1355.56 859.34 1355.55 860.02 1355.17 860.49 1355.61 "" "" 107.161567 -4.31813 107.161563 -4.318132 107.161449 -4.318194 107.16137 -4.318122 "" "" 4175.0 3307.0 2665.0 3260.0 0.33 0.34 0.79 0.38 2.5 4.0 5.8 7.5 "" 2.3 1.7 4.6 2.9 2.1 1.8 1.9 1.4 3 3 3 3 """""" "" 365.7 318.1 251.0 871.1 "" 5.158 6.316 6.233 6.267 "" 0.000495 0.001261 0.00113 0.000829 "" 40055170 """40055170-0""" 0 "" 9.87 9.87 3.72 4.47 "" 192353495 1 107.1616 -4.318017 94100.0 2947.0 80170.0 3027.0 68990.0 2415.0 107.1612 -4.318158 150700.0 2637.0 219000.0 3429.0 16730000.0 231200.0 54750000.0 706000.0 """0hhh""" 5 """n33n""" """AAAA""" 15 122.6 28 28 94.86 28 28 81.39 13 13 115.6 10 10 -0.2942296044310639 0.9527642490367001 -0.0752942602983295 110020231 9932984586282 31408255
