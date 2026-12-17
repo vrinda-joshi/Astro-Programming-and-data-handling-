@@ -82,3 +82,33 @@ Caveats:
   source (a 1″ radius aperture), on the assumption that the cube's WCS is off. The extracted flux, about 1.5×10⁻¹⁴ erg s⁻¹ cm⁻² Å⁻¹
   at 2.2 µm, is about 3× below 2MASS K. The small aperture loses some flux.
 * Spectra with archive S/N below 10 are left out of the plots (one X-shooter NIR spectrum and the noisiest CRIRES+ ones).
+
+## CRIRES+ and UVES analysis (`crires_uves_analysis.py`)
+
+Each instrument is analysed on its own: no velocities are compared across instruments. Run `eso_archive.py` first.
+Outputs: `data/eso/crires_HeI10830_Paschen.png`, `data/eso/uves_line_atlas.png`, `data/eso/crires_uves_results.json`.
+Orbital phases come from the TESS eclipse ephemeris (primary eclipse = phase 0, secondary ≈ 0.68).
+
+**CRIRES+**: Y1029 setting, R ≈ 86 000, 0.2″ slit. Two nights: 2023-01-29 (5 spectra, phase 0.45–0.46) and
+2023-02-26 (2 spectra, phase 0.30).
+* The wavelength scale is stable. Telluric H₂O lines at 973–979 nm agree between the nights to −0.09 km/s.
+* **He I 10830** has two narrow, saturated absorption components at about +40 and +70 km/s (barycentric), plus emission
+  near +100 km/s. Between the nights, Δv = −0.1 km/s, and single spectra scatter by 0.7 km/s. The profile does **not** follow the
+  3.56-day orbit. The +40 km/s component matches the interstellar Ca II K velocity (+41 km/s, UVES). The sub-zero flux is
+  what nodded slit spectroscopy produces when extended nebular He I emission is subtracted with the sky. Most likely the absorption
+  is from the surrounding H II region or foreground gas, not the star.
+* Paγ and Paδ are weak and mostly filled in, presumably by circumstellar emission (Paβ is in emission in X-shooter).
+  The Paδ dip (about 4% deep) gives Δv = +9 ± 28 km/s between the nights, so no shift is detected.
+* Bottom line: this CRIRES+ setting has no photospheric line strong enough to measure the star's orbital motion.
+
+**UVES**: blue arm only, R ≈ 49 600, one night (2022-11-06, orbital phase 0.89).
+* He II 4200, 4542 and 4686 are present, and also seen in X-shooter 2009. He I lines are strong. Si III 4553/4568, Si II and
+  C II are not detected. log W′ = log EW(He I 4471)/EW(He II 4542) = **0.31 ± 0.16**, which points to roughly **O9** (Conti / Mathys
+  criteria). So the primary is a late-O star, much hotter than the Gaia GSP-Phot Teff of 17 000 K. That
+  value is unreliable for hot, heavily reddened stars.
+* The lines are very broad and shallow (5–10 % deep). A rotational-profile fit to He II 4686 gives v sin i ≈ 280 km/s and
+  v ≈ +97 km/s (barycentric). The quoted statistical errors (±6 km/s and ±5 km/s) badly underestimate the real uncertainty,
+  which is dominated by continuum placement and blending. Treat both numbers as rough.
+* Equivalent widths are given for every line in the atlas. Si IV 4089/4116 and Mg II 4481 sit in the wings of Hδ and He I 4471
+  and are marked as not measurable.
+* With one epoch and lines this broad, the companion's lines cannot be separated, so the star can't be confirmed or ruled out as a double-lined binary from these data.
