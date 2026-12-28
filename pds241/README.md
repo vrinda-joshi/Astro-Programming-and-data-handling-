@@ -64,5 +64,5 @@ Dec −4.3180125099° ± 0.018 mas (07:08:38.78934 −04:19:04.8450).
 * Gaia's own classifier did not recognise it as an eclipsing binary (top class "other", 0.29) and it is not in
   `vari_eclipsing_binary`.
 * The epoch radial velocities scatter from −713 to +808 km/s, about half of them flagged invalid. Do not use them for an orbit.
-* The combined `EPOCH_PHOTOMETRY` product (which has BP and RP) returned a server error when this was run, also for a
-  neighbouring star. `EPOCH_PHOTOMETRY_CCD` was used instead, so only G is plotted.
+* **G, BP and RP light curves:** `gaia_dr4_photometry.ipynb` downloads and plots all three bands. `EPOCH_PHOTOMETRY` gives a server
+  error with `DATA_STRUCTURE=DATAMODEL_STANDARD` but works with `DATAMODEL_GAIA`. `gaia_dr4.py` uses only the CCD-level G data.
