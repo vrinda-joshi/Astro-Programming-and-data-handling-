@@ -1,0 +1,54 @@
+# %ECSV 1.0
+# ---
+# datatype:
+# - name: obs_time_rv
+#   unit: d
+#   datatype: float64
+#   description: Observing time
+#   meta: !!omap
+#   - {ucd: time.epoch}
+# - name: radial_velocity
+#   unit: km / s
+#   datatype: float32
+#   description: Radial velocity in the barycentric frame
+#   meta: !!omap
+#   - {ucd: spect.dopplerVeloc.opt;em.opt.I}
+# - name: radial_velocity_error
+#   unit: km / s
+#   datatype: float32
+#   description: Error on the radial velocity
+#   meta: !!omap
+#   - {ucd: stat.error;spect.dopplerVeloc.opt;em.opt.I}
+# - name: rv_validity_flag
+#   datatype: bool
+#   description: Radial velocity validity flag
+#   meta: !!omap
+#   - {ucd: meta.code.status}
+# - name: grvs_mag
+#   unit: mag
+#   datatype: float32
+#   description: Grvs magnitude of the system
+#   meta: !!omap
+#   - {ucd: phot.mag;em.opt.I}
+# schema: astropy-2.0
+obs_time_rv radial_velocity radial_velocity_error rv_validity_flag grvs_mag
+1722.925998756369 -483.7764 9.049094 True 11.005455
+1880.3152963346138 107.21945 6.438327 True 11.0367565
+1900.06768788405 -218.30907 14.117749 True 11.005138
+1976.6846285093675 -712.6744 6.5642095 False 11.010616
+1976.9347493347316 808.04865 5.6327925 False 10.867056
+1977.184925276453 -602.9768 5.7845798 False 11.074835
+1977.2589288826653 -418.20502 6.9544673 True 11.01085
+2080.7981008397733 70.797806 7.2551575 True 11.093366
+2280.3575783275905 753.71106 8.689486 False 11.0610285
+2863.187831933454 -189.32092 8.679493 True 11.032131
+3006.691583342603 -420.86826 5.9052677 True 11.060706
+3006.7655835675328 "" "" False 11.046316
+3058.9179747631692 364.10202 8.641167 False 11.078134
+3158.0961672007093 -436.5645 6.186926 True 11.030104
+3169.777765798306 -437.48657 8.97294 True 11.033252
+3244.7324790474345 -374.878 4.6623135 True 11.021881
+3244.8064915846326 756.92487 8.899558 False 11.026323
+3433.209815567476 278.2316 8.306108 False 10.981517
+3570.0730511417873 "" "" False 10.991223
+3618.918098475092 121.71657 6.477133 True 11.01329
