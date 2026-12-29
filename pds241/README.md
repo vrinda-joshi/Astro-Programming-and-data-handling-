@@ -66,3 +66,7 @@ Dec −4.3180125099° ± 0.018 mas (07:08:38.78934 −04:19:04.8450).
 * The epoch radial velocities scatter from −713 to +808 km/s, about half of them flagged invalid. Do not use them for an orbit.
 * **G, BP and RP light curves:** `gaia_dr4_photometry.ipynb` downloads and plots all three bands. `EPOCH_PHOTOMETRY` gives a server
   error with `DATA_STRUCTURE=DATAMODEL_STANDARD` but works with `DATAMODEL_GAIA`. `gaia_dr4.py` uses only the CCD-level G data.
+* **Astrometric orbit:** `gaia_dr4_astrometric_orbit.ipynb` fits the epoch astrometry and draws the on-sky plot of A&A 674, A34, Fig. 43.
+  It recovers the published orbit of that paper's star (P = 536.4 d, published 536.6 d). For PDS 241 there is a real extra motion of about
+  ±0.5 mas, but any period above about 4 years fits, and a light centre shifting with the slow brightness change fits as well.
+  No orbit is established.
