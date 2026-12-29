@@ -70,3 +70,5 @@ Dec −4.3180125099° ± 0.018 mas (07:08:38.78934 −04:19:04.8450).
   It recovers the published orbit of that paper's star (P = 536.4 d, published 536.6 d). For PDS 241 there is a real extra motion of about
   ±0.5 mas, but any period above about 4 years fits, and a light centre shifting with the slow brightness change fits as well.
   No orbit is established.
+* **Radial velocity curve:** `gaia_dr4_radial_velocity.ipynb` folds the epoch RVs on the eclipse period. There is no orbital signal
+  (shuffled data fit as well 75 % of the time), so no RV amplitude or masses can be derived from Gaia.
