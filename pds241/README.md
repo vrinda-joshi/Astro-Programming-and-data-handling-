@@ -73,5 +73,8 @@ Dec −4.3180125099° ± 0.018 mas (07:08:38.78934 −04:19:04.8450).
   Residual tests (`gaia_dr4_residual_tests.png`): the motion is smooth in time and fixed on the sky, not an effect of the scan direction.
   It follows the slow brightness change (about 0.38 mas north per 1 % brighter), but random smooth curves fit as well 9–16 % of the time.
   The light centre does not follow the brightness during eclipses.
+* **Images:** `gaia_dr4_images.ipynb` compares the Gaia residual image and raw epoch images with eight normal stars. PDS 241 is stretched
+  north-south, the same direction as the extra motion, so it is not a single point of light. A blended second source about 45 mas away with
+  about 15 % of the light would fit, but that is a model: the two sources are not seen separately.
 * **Radial velocity curve:** `gaia_dr4_radial_velocity.ipynb` folds the epoch RVs on the eclipse period. There is no orbital signal
   (shuffled data fit as well 75 % of the time), so no RV amplitude or masses can be derived from Gaia.
